@@ -26,9 +26,13 @@ async function refresh(){
     L.getJSON(GEMS, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(body) }, 9000),
     L.solUsd()
   ]);
-  const fs = ((j.aboutToGraduate || {}).pools || []).map(norm).filter(c => c.m && c.p >= L.RULES.minCurve && c.p < 100)
+  // Drop dust: shells with a couple of holders, no flow or a pool nobody can trade against.
+  const live = c => (c.v5 || 0) > 0 || (c.b5 || 0) + (c.s5 || 0) > 0 || (c.created && L.now() - c.created < 30 * 60e3);
+  const fs = ((j.aboutToGraduate || {}).pools || []).map(norm)
+    .filter(c => c.m && c.p >= L.RULES.minCurve && c.p < 100 && (c.holders || 0) >= 25 && (c.mcap || 0) >= 5000 && live(c))
     .sort((a, b) => b.p - a.p).slice(0, 40);
-  const mig = ((j.graduated || {}).pools || []).map(norm).filter(c => c.m)
+  const mig = ((j.graduated || {}).pools || []).map(norm)
+    .filter(c => c.m && (c.liq || 0) >= 3000 && (c.holders || 0) >= 30 && (c.mcap || 0) >= 5000)
     .sort((a, b) => (b.grad || 0) - (a.grad || 0)).slice(0, 40);
   CACHE = { t: L.now(), source: "jupiter", solUsd: usd, fs, mig }; AT = L.now();
   return CACHE;
