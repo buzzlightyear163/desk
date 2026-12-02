@@ -75,7 +75,27 @@ async function refresh(){
   CACHE = { t: L.now(), source, solUsd: usd, fs: all, mig }; AT = L.now();
   return CACHE;
 }
+async function probe(){
+  const base = { timeframe: "24h", launchpads: ["pump.fun"], minBondingCurve: 80, maxBondingCurve: 99.5 };
+  const vars = { plain: {}, minHolderCount: { minHolderCount: 25 }, minHolders: { minHolders: 25 }, minMcap: { minMcap: 8000 }, minVolume24h: { minVolume24h: 5000 }, minLiquidity: { minLiquidity: 3000 }, minTxns24h: { minTxns24h: 100 }, minOrganicScore: { minOrganicScore: 10 } };
+  const out = {};
+  for (const [k, v] of Object.entries(vars)){
+    try {
+      const r = await fetch(GEMS, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ aboutToGraduate: Object.assign({}, base, v) }) });
+      const j = await r.json().catch(() => ({}));
+      const pools = ((j.aboutToGraduate || {}).pools || []);
+      out[k] = { st: r.status, n: pools.length, top: pools.slice(0, 4).map(x => [x.baseAsset && x.baseAsset.symbol, Math.round(+x.bondingCurve), x.baseAsset && x.baseAsset.holderCount]) };
+    } catch (e){ out[k] = { err: String(e.message) }; }
+  }
+  try {
+    const r = await fetch(`${GT}/dexes/pump-fun/pools?sort=h24_volume_usd_desc&page=1`); out.gtPools = r.status;
+    const r2 = await fetch(`${GT}/tokens/multi/EvnbdZT65P2zU1dWLrWSxiZ615y8bnkSp7YWrnVQpump`); const j2 = await r2.json().catch(() => ({}));
+    out.gtMulti = [r2.status, ((j2.data || [])[0] || {}).attributes ? j2.data[0].attributes.launchpad_details : null];
+  } catch (e){ out.gtErr = String(e.message); }
+  return out;
+}
 module.exports = L.handle(async (req, res) => {
+  if (req.query && req.query.probe === "1"){ res.setHeader("cache-control", "no-store"); return await probe(); }
   if (!CACHE || L.now() - AT > 4000){
     BUSY = BUSY || refresh().finally(() => { BUSY = null; });
     try { await BUSY; } catch (e){ if (!CACHE) throw new L.HttpError(502, "The coin feed is reconnecting."); }
