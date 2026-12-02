@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DESK · Owner controls</title>
+<link rel="icon" href="/fav.png">
+<style>
+@font-face{font-family:"Plex";src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex";src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Mono";src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+:root{--bg:#09090A;--s1:#101012;--s2:#151518;--ln:#212126;--ln2:#2C2C32;--tx:#EEECE6;--tx2:#B7B4AD;--mu:#77756F;--am:#9C8CFF;--onam:#0B0719;--up:#2ED47A;--dn:#FF4F5E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:400 14px/1.5 Plex,system-ui,sans-serif;padding:24px 16px 80px}
+.w{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font:600 22px Plex} h2{font:600 13px Mono;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.card{border:1px solid var(--ln2);border-radius:12px;background:var(--s1);padding:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{flex:1;min-width:180px;height:40px;padding:0 12px;border-radius:9px;background:var(--bg);border:1px solid var(--ln2);color:var(--tx);font:500 13px Mono;outline:0}
+button{height:40px;padding:0 16px;border-radius:9px;border:0;font:600 13px Plex;cursor:pointer;background:var(--s2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln2)}
+button.pri{background:var(--am);color:var(--onam);box-shadow:none} button.red{background:var(--dn);color:#1B0306;box-shadow:none} button.grn{background:var(--up);color:#04170C;box-shadow:none}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px 16px;font:500 13px Mono;color:var(--tx2)} .kv b{color:var(--tx);text-align:right}
+table{width:100%;border-collapse:collapse;font:500 12px Mono} td,th{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;color:var(--tx2)} th{color:var(--mu);font-size:10.5px;letter-spacing:.08em}
+.note{color:var(--mu);font-size:13px} .msg{font:500 13px Mono;color:var(--am)} code{font:500 12px Mono;background:var(--bg);padding:8px 10px;border-radius:8px;display:block;word-break:break-all;color:var(--tx)}
+a{color:var(--am)}
+</style>
+</head>
+<body><div class="w">
+  <h1>DESK · owner controls</h1>
+  <div class="card"><h2>Admin key</h2>
+    <div class="row"><input id="key" type="password" placeholder="ADMIN_KEY (the one you set on Vercel)"><button class="pri" id="load">Open</button></div>
+    <div class="msg" id="msg"></div></div>
+
+  <div class="card" id="ctl" hidden><h2>Desk</h2>
+    <div class="kv" id="state"></div>
+    <div class="row"><button class="red" data-op="brake">Pull the brake (pause buys)</button><button class="grn" data-op="release">Release the brake</button><button data-op="closeall">Close every real position</button></div>
+    <div class="row"><input id="cap" placeholder="Exposure cap in SOL, e.g. 2"><button data-op="cap">Set cap</button></div>
+    <div class="row"><input id="alloc" placeholder="Allocation for new funded traders, e.g. 0.25"><button data-op="alloc">Set allocation</button></div>
+    <div class="row"><input id="rw" placeholder="Wallet of a funded trader to close"><button data-op="revoke">Close funded book</button></div>
+    <p class="note">The brake pauses every real buy right away. Sells still go through so the desk can get out. "Close every real position" also pulls the brake and queues a sell of everything the desk holds.</p></div>
+
+  <div class="card" id="fd" hidden><h2>Funded traders</h2><div id="fdt"></div></div>
+  <div class="card" id="qq" hidden><h2>Copy queue (latest)</h2><div id="qt"></div></div>
+
+  <div class="card"><h2>Setup helper</h2>
+    <p class="note">Need values for Vercel and the worker? Tap to make three long random keys. Paste each one where the README says. They're made in this browser and never sent anywhere.</p>
+    <div class="row"><button id="gen">Make keys</button></div><div id="keys"></div></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const short = w => w ? w.slice(0, 4) + "…" + w.slice(-4) : "–";
+let KEY = sessionStorage.getItem("desk.admin") || "";
+$("#key").value = KEY;
+async function load(){
+  KEY = $("#key").value.trim(); sessionStorage.setItem("desk.admin", KEY);
+  const r = await fetch("/api/admin?key=" + encodeURIComponent(KEY)); const j = await r.json();
+  if (!r.ok){ $("#msg").textContent = j.error || "Error"; return; }
+  $("#msg").textContent = "";
+  ["#ctl", "#fd", "#qq"].forEach(s => $(s).hidden = false);
+  const hb = j.hb, online = hb && Date.now() - hb.at < 180000;
+  $("#state").innerHTML = `<span>Brake</span><b style="color:${j.ctl.brake ? "var(--dn)" : "var(--up)"}">${j.ctl.brake ? "ON" : "off"}</b>
+    <span>Real SOL in trades (incl. queued buys)</span><b>${j.exposure} / ${j.ctl.maxExposure} cap</b><span>Allocation for new funded traders</span><b>${j.ctl.alloc} SOL</b>
+    <span>Worker</span><b style="color:${online ? "var(--up)" : "var(--dn)"}">${hb ? (online ? "online" : "offline") + " · " + new Date(hb.at).toLocaleTimeString() : "never seen"}</b>
+    <span>Desk wallet (worker)</span><b>${hb && hb.wallet ? `<a target="_blank" href="https://solscan.io/account/${hb.wallet}">${short(hb.wallet)}</a> · ${hb.sol ?? "–"} SOL` : "–"}</b>
+    <span>DESK_WALLET on the site</span><b>${j.deskWallet ? short(j.deskWallet) : "not set"}</b>`;
+  $("#fdt").innerHTML = j.funded.length ? `<table><tr><th>TRADER</th><th>STATE</th><th>BOOK</th><th>REAL OPEN</th><th>REALIZED</th><th>PAID</th></tr>${j.funded.map(f => `<tr><td>${short(f.w)}</td><td>${f.st}</td><td>${f.pnl}%</td><td>${f.real.open}</td><td>${f.real.realized}</td><td>${f.real.paid}</td></tr>`).join("")}</table>` : `<p class="note">Nobody funded yet.</p>`;
+  $("#qt").innerHTML = j.queue.length ? `<table><tr><th>TIME</th><th>TRADER</th><th>SIDE</th><th>COIN</th><th>SOL / %</th><th>STATE</th></tr>${j.queue.map(o => `<tr><td>${new Date(o.at).toLocaleString()}</td><td>${short(o.w)}</td><td>${o.side}</td><td>${esc(o.sym || short(o.m))}</td><td>${o.side === "buy" ? o.sol : Math.round(o.frac * 100) + "%"}</td><td title="${esc(o.err || "")}">${o.st}${o.sig ? ` · <a target="_blank" href="https://solscan.io/tx/${o.sig}">tx</a>` : ""}</td></tr>`).join("")}</table>` : `<p class="note">Empty.</p>`;
+}
+async function op(o, extra){
+  if (o === "closeall" && !confirm("Sell every real position the desk holds and pull the brake?")) return;
+  if (o === "revoke" && !confirm("Close this trader's funded book and sell what the desk holds for them?")) return;
+  const body = Object.assign({ key: KEY, op: o }, extra);
+  const r = await fetch("/api/admin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json(); $("#msg").textContent = r.ok ? "Done." : (j.error || "Error"); load();
+}
+$("#load").onclick = load;
+document.querySelectorAll("[data-op]").forEach(b => b.onclick = () => {
+  const o = b.dataset.op;
+  if (o === "cap") return op(o, { value: $("#cap").value });
+  if (o === "alloc") return op(o, { value: $("#alloc").value });
+  if (o === "revoke") return op(o, { w: $("#rw").value.trim() });
+  op(o);
+});
+$("#gen").onclick = () => {
+  const k = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, "0")).join("");
+  $("#keys").innerHTML = ["WORKER_KEY", "ADMIN_KEY", "DESK_SECRET"].map(n => `<p class="note" style="margin-top:8px">${n}</p><code>${k()}</code>`).join("");
+};
+if (KEY) load();
+</script>
+</body>
+</html>

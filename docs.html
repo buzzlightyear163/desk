@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DESK · Docs: rules, funding, payouts and risks</title>
+<meta name="description" content="How DESK works: the 10 SOL paper eval, the rules, how funded traders get copied with real SOL, weekly 80/20 payouts, the desk wallet and the risks.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/fav.png">
+<style>
+@font-face{font-family:"Serif";src:url(/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Serif";src:url(/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Plex";src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cond";src:url(/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Mono";src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--bg:#09090A;--s1:#101012;--s2:#151518;--ln:#212126;--ln2:#2C2C32;--tx:#EEECE6;--tx2:#B7B4AD;--mu:#77756F;--am:#9C8CFF;--amd:rgba(156,140,255,.11);--onam:#0B0719;--up:#2ED47A;--dn:#FF4F5E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.65 Plex,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--am)}
+.top{height:52px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:rgba(9,9,10,.94);backdrop-filter:blur(8px);z-index:5}
+.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark{width:26px;height:26px;border-radius:6px;background:var(--am);color:var(--onam);display:grid;place-items:center}
+.word{font:700 17px/1 Cond;letter-spacing:.22em}
+.top .back{margin-left:auto;height:32px;padding:0 14px;border-radius:8px;background:var(--am);color:var(--onam);font:600 12.5px Plex}
+.wrap{display:grid;grid-template-columns:220px minmax(0,720px);gap:56px;max-width:1040px;margin:0 auto;padding:48px 22px 120px}
+.toc{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:2px;font:500 12px Mono}
+.toc a{color:var(--mu);text-decoration:none;padding:6px 10px;border-radius:7px}
+.toc a:hover{color:var(--tx);background:var(--s1)}
+.kick{font:500 11px Mono;letter-spacing:.14em;color:var(--mu);text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.kick i{width:16px;height:1px;background:var(--am)}
+h1{font:400 52px/1 Serif;margin:14px 0 18px}
+h1 em,h2 em{font-style:italic;color:var(--am)}
+h2{font:400 32px/1.1 Serif;margin:56px 0 14px;scroll-margin-top:80px}
+h3{font:600 15px Plex;margin:22px 0 6px}
+p,li{color:var(--tx2)}
+p+p{margin-top:12px}
+ul,ol{padding-left:20px;display:flex;flex-direction:column;gap:6px;margin-top:10px}
+b,strong{color:var(--tx);font-weight:600}
+.lead{font-size:17px}
+table{width:100%;border-collapse:collapse;margin-top:14px;border:1px solid var(--ln2);border-radius:12px;overflow:hidden;background:var(--s1);font-size:14px}
+td{padding:11px 14px;border-bottom:1px solid var(--ln);color:var(--tx2);vertical-align:top}
+td:first-child{color:var(--tx);width:44%}
+td.v{font:500 13.5px Mono;color:var(--tx);text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.box{border:1px solid var(--ln2);border-radius:12px;background:var(--s1);padding:16px 18px;margin-top:14px}
+.box.real{border-color:rgba(46,212,122,.3)} .box.road{border-color:rgba(156,140,255,.3)} .box.risk{border-color:rgba(255,79,94,.3)}
+.box .t{font:500 11px Mono;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.box.real .t{color:var(--up)} .box.road .t{color:var(--am)} .box.risk .t{color:var(--dn)}
+details{border-bottom:1px solid var(--ln);padding:14px 0}
+summary{cursor:pointer;color:var(--tx);font-weight:600;list-style:none}
+summary::after{content:"+";float:right;color:var(--mu);font-family:Mono}
+details[open] summary::after{content:"−"}
+details p{margin-top:8px}
+code{font:500 13px Mono;background:var(--s2);padding:2px 6px;border-radius:5px;color:var(--tx)}
+.foot{margin-top:72px;padding-top:20px;border-top:1px solid var(--ln);font:500 12px Mono;color:var(--mu);line-height:1.8}
+@media (max-width:820px){ .wrap{grid-template-columns:1fr;gap:0;padding-top:28px} .toc{display:none} h1{font-size:40px} }
+</style>
+</head>
+<body>
+<header class="top"><a href="/"><div class="mark"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="5" width="14" height="2.6" rx=".6" fill="currentColor"/><rect x="2.6" y="7.6" width="2.2" height="6" rx=".5" fill="currentColor"/><rect x="11.2" y="7.6" width="2.2" height="6" rx=".5" fill="currentColor"/><path d="M4 3.6 7 1.8l2.2 1.2L12.4 1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="word">DESK</span></a><a class="back" href="/">Open the terminal</a></header>
+<div class="wrap">
+  <nav class="toc"><a href="#how">How it works</a><a href="#eval">The eval rules</a><a href="#fills">Prices and fills</a><a href="#funded">Funded</a><a href="#payouts">Payouts</a><a href="#desk">The desk wallet</a><a href="#token">$DESK</a><a href="#real">What's live</a><a href="#risks">Risks</a><a href="#faq">FAQ</a></nav>
+  <main>
+    <div class="kick"><i></i>Docs</div>
+    <h1>Prove it on paper. <em>Trade the desk.</em></h1>
+    <p class="lead">DESK is a memecoin prop firm with a real terminal for pump.fun coins. You prove your trading on a paper account against live prices. Pass, and the desk wallet copies every trade you make with real SOL, and pays you 80% of the profit every week. You never hold the key to the money: the desk trades for you.</p>
+
+    <h2 id="how">How it <em>works</em></h2>
+    <ol>
+      <li><b>Connect a wallet.</b> You sign one message to prove it's yours. No transaction, no fee, no deposit.</li>
+      <li><b>Start a free eval.</b> You get 10 paper SOL and trade Final Stretch and Migrated pump.fun coins at live prices.</li>
+      <li><b>Pass.</b> Reach 13 SOL (+30%) with at least 10 closed trades over at least 2 days, without dropping to 7 SOL.</li>
+      <li><b>Get funded.</b> You get a funded book. Every trade you make on it is copied by the public desk wallet with real SOL, sized to your allocation.</li>
+      <li><b>Get paid.</b> Every Monday you receive 80% of the new realized profit the desk made on your trades, straight from the desk wallet.</li>
+    </ol>
+    <p>Other memecoin "funded" programs pay a one-time prize after the paper test and nobody ever trades their money. On DESK the funded part is real: real SOL, real swaps, every one on Solscan.</p>
+
+    <h2 id="eval">The eval <em>rules</em></h2>
+    <table>
+      <tr><td>Paper account</td><td class="v">10 SOL</td></tr>
+      <tr><td>Pass target</td><td class="v">13 SOL · +30%</td></tr>
+      <tr><td>Blown</td><td class="v">7 SOL · −30%</td></tr>
+      <tr><td>Max in one coin</td><td class="v">25% of equity</td></tr>
+      <tr><td>Closed trades to pass</td><td class="v">10 round trips</td></tr>
+      <tr><td>Trading days to pass</td><td class="v">2 (UTC days with a fill)</td></tr>
+      <tr><td>Coins you can buy</td><td class="v">Final Stretch + Migrated</td></tr>
+      <tr><td>Fee</td><td class="v">1% per fill</td></tr>
+      <tr><td>Smallest buy</td><td class="v">0.05 SOL</td></tr>
+      <tr><td>After a blown eval</td><td class="v">8h cooldown</td></tr>
+      <tr><td>Cost</td><td class="v">free</td></tr>
+    </table>
+    <h3>Final Stretch and Migrated</h3>
+    <p><b>Final Stretch</b> is a pump.fun coin still on its bonding curve with the curve at 80% or more. <b>Migrated</b> is a coin whose curve completed and that now trades in its pool. Coins below 80% can't be bought in an eval. You can always sell what you hold.</p>
+    <h3>Closed trades and days</h3>
+    <p>A closed trade is a position you sell completely. Partial sells don't count, so 10 closed trades means 10 real round trips. A trading day is a UTC date with at least one fill.</p>
+    <h3>When the verdict lands</h3>
+    <p>Your equity is checked on every fill, every time you or anyone opens the desk, and at least once a day. Equity counts every open position at what selling it right now would return, impact and fee included. Hit 7 SOL at any check and the eval is blown. Be at 13 SOL or more with the trades and days done, and you pass.</p>
+
+    <h2 id="fills">Prices and <em>fills</em></h2>
+    <p>The server fetches the price for every fill itself. Your browser never sends a price.</p>
+    <ul>
+      <li><b>On the curve:</b> the coin's pump.fun bonding curve account, read live from Solana (its virtual SOL and token reserves).</li>
+      <li><b>Migrated:</b> the deepest SOL pool for the coin (its SOL and token reserves).</li>
+    </ul>
+    <p>A fill walks the constant-product curve, so a bigger order gets a worse average price, the same way it would on chain. A 1% fee comes off every buy and every sell. The terminal shows the price impact and fee before you click.</p>
+
+    <h2 id="funded">Funded</h2>
+    <p>When you pass, you get a funded book: a fresh 10 SOL notional book with the same rules. Behind it sits a real allocation from the desk, <b>0.25 SOL per trader to start</b>.</p>
+    <p>Every fill on your funded book is copied by the desk wallet in proportion: a 2 SOL buy on your 10 SOL book becomes a 0.05 SOL real buy (2/10 of 0.25). Selling half your bag sells half of what the desk holds for you. The copy log shows every real trade with its transaction.</p>
+    <ul>
+      <li>The funded book closes if its equity hits 7 SOL. The desk then sells whatever it holds for you.</li>
+      <li>The desk has a total exposure cap. If it's reached, new real buys are skipped until room frees up. Your book still records the trade.</li>
+      <li>The desk can hit an emergency brake. Buys pause, sells still go through so the desk can get out.</li>
+    </ul>
+
+    <h2 id="payouts">Payouts</h2>
+    <p>Every Monday at 00:05 UTC the desk settles each funded trader:</p>
+    <ul>
+      <li>New realized profit since the last payout = SOL the desk got back from selling your copied positions, minus what those positions cost.</li>
+      <li><b>80% goes to your wallet</b>, sent from the desk wallet. The transaction shows on the funded wall.</li>
+      <li>20% stays with the desk. Part of it buys back $DESK.</li>
+      <li>A losing week isn't paid and isn't charged to you. It carries over: the desk pays again once your realized profit is back above where it was last settled.</li>
+      <li>Open positions aren't paid until they're sold. Network fees and token-account rent are the desk's cost, not yours.</li>
+    </ul>
+
+    <h2 id="desk">The desk <em>wallet</em></h2>
+    <p>One public wallet holds the desk's SOL. It's funded by the $DESK creator fees from pump.fun. A small always-on worker holds its key on a server, never in the website, and is the only thing that can sign. It does four things: copy funded trades, claim creator fees, pay traders every Monday and buy back $DESK. Everything it does is listed on the funded wall with a Solscan link.</p>
+
+    <h2 id="token">$DESK</h2>
+    <p>$DESK launches on pump.fun. The contract address is posted on the site and on X at launch. Creator fees fund the desk wallet, and part of the desk's 20% share of trader profit buys back $DESK. You don't need to hold $DESK to take the eval.</p>
+
+    <h2 id="real">What's live, what's next</h2>
+    <div class="box real"><div class="t">Live</div><p>The terminal (Final Stretch and Migrated lanes, coin pages with candles and trade bubbles, wallet tracker, training lane), paper fills on live curve and pool reserves, the eval engine and its rules, the leaderboard, funded books, the copy queue, the worker that copies with real SOL through Jupiter, weekly payouts, buybacks, creator-fee claims, the exposure cap and the brake.</p></div>
+    <div class="box road"><div class="t">Next</div><p>Scaling: funded traders who keep paying out grow their allocation, up to 25 SOL per trader. It turns on when creator fees can back it. Until then every funded trader starts at 0.25 SOL.</p></div>
+    <p>The leaderboard and the funded wall start empty. Nobody on them is made up.</p>
+
+    <h2 id="risks">Risks</h2>
+    <div class="box risk"><div class="t">Read this</div><ul>
+      <li>Memecoins are extremely volatile and many go to zero. Paper results don't promise real results.</li>
+      <li>A copied trade fills at a slightly different price than your paper fill: the chain moves between your click and the desk's swap.</li>
+      <li>Payouts depend on the desk wallet having SOL. If creator fees run low, the desk may cap allocations, skip buys or pause.</li>
+      <li>Smart contracts, RPCs, Jupiter and pump.fun can fail or change. The desk can pause at any time with the brake.</li>
+      <li>Holding $DESK is not an investment in the desk's trading and gives no claim on the desk wallet. Nothing here is financial advice.</li>
+    </ul></div>
+
+    <h2 id="faq">FAQ</h2>
+    <details><summary>Do I ever deposit anything?</summary><p>No. The eval is free and the funded money is the desk's. You only ever sign one message to connect.</p></details>
+    <details><summary>Why can't I hold the funded money myself?</summary><p>So the desk can never lose its allocation to a single wallet, and so every trade is public. You trade, the desk executes, and you get paid from the same public wallet.</p></details>
+    <details><summary>Why only Final Stretch and Migrated coins?</summary><p>They have real curves and real pools, so fills and impact mean something. Fresh coins at 5% curve are too easy to fake a result on.</p></details>
+    <details><summary>Can I use bots or several wallets?</summary><p>Each wallet gets one eval at a time and a cooldown after a blown one. The desk can close a funded book that's being abused.</p></details>
+    <details><summary>What's the training lane?</summary><p>The same rules and fill math, kept in your browser. Nothing counts. Use it to learn the terminal before you start the eval.</p></details>
+    <details><summary>When do I get paid?</summary><p>Every Monday at 00:05 UTC, if your copied trades made new realized profit that week.</p></details>
+
+    <div class="foot">DESK · prices from Solana RPC, DexScreener, GeckoTerminal and Jupiter · live trades from PumpPortal · charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ · not financial advice</div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+  "crons": [{ "path": "/api/desk?cron=1", "schedule": "23 5 * * *" }],
+  "functions": { "api/*.js": { "maxDuration": 20 } }
+}

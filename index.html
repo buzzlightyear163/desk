@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DESK · Prove it on paper. Trade the desk.</title>
+<meta name="description" content="A memecoin prop firm with a real terminal. Pass a 10 SOL paper eval on live pump.fun prices. Funded traders get copied with real SOL by the desk wallet and keep 80% of the profit, paid weekly.">
+<meta property="og:title" content="DESK · Prove it on paper. Trade the desk.">
+<meta property="og:description" content="Pass a paper eval on live pump.fun prices. Get funded: the desk wallet copies your trades with real SOL and pays you 80% every week.">
+<meta property="og:image" content="/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.png">
+<meta name="theme-color" content="#09090A">
+<link rel="icon" href="/fav.png">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Serif";src:url(/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Serif";src:url(/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex";src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex";src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cond";src:url(/fonts/ibm-plex-sans-condensed-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cond";src:url(/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cond";src:url(/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Mono";src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mono";src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Mono";src:url(/fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --bg:#09090A;--s1:#101012;--s2:#151518;--s3:#1B1B1F;--s4:#222227;--ln:#212126;--ln2:#2C2C32;
+  --tx:#EEECE6;--tx2:#B7B4AD;--mu:#77756F;--mu2:#55534F;
+  --am:#9C8CFF;--am2:#C4B9FF;--amd:rgba(156,140,255,.11);--aml:rgba(156,140,255,.32);--amg:rgba(156,140,255,.09);--onam:#0B0719;
+  --up:#2ED47A;--upd:rgba(46,212,122,.11);--dn:#FF4F5E;--dnd:rgba(255,79,94,.11);--wa:#E8C35A;
+  --side:372px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--tx);font:400 13px/1.4 Plex,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono,.num{font-family:Mono,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+::selection{background:var(--aml)}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}.am{color:var(--am)}
+.hide{display:none!important}
+
+/* top bar */
+.top{height:52px;display:flex;align-items:center;gap:22px;padding:0 18px;border-bottom:1px solid var(--ln);background:var(--bg);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.mark{width:26px;height:26px;border-radius:6px;background:var(--am);color:var(--onam);display:grid;place-items:center}
+.word{font:700 17px/1 Cond;letter-spacing:.22em;padding-left:2px}
+.firmtag{font:500 10px/1 Mono;color:var(--mu);letter-spacing:.08em;border-left:1px solid var(--ln2);padding-left:12px;margin-left:2px;text-transform:uppercase;white-space:nowrap}
+.nav{display:flex;gap:2px}
+.nav a{font:500 13px/1 Plex;color:var(--tx2);padding:9px 11px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:var(--tx)}
+.nav a.on{color:var(--tx);background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln2)}
+.nav a .k{font:500 10px Mono;color:var(--mu);margin-left:6px}
+.right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill{display:flex;align-items:center;gap:8px;height:32px;padding:0 11px;border-radius:8px;border:1px solid var(--ln);background:var(--s1);font:500 12px Mono;color:var(--tx2);white-space:nowrap}
+.pill b{color:var(--tx);font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 0 3px var(--upd);flex:none}
+.dot.wait{background:var(--wa);box-shadow:0 0 0 3px rgba(232,195,90,.12)}
+.dot.off{background:var(--dn);box-shadow:0 0 0 3px var(--dnd)}
+.dot.am{background:var(--am);box-shadow:0 0 0 3px var(--amd)}
+.btn{height:32px;padding:0 14px;border-radius:8px;font:600 12.5px Plex;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.pri{background:var(--am);color:var(--onam)}
+.btn.pri:hover{background:var(--am2)}
+.btn.sec{background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln2);color:var(--tx)}
+.btn.sec:hover{background:var(--s3)}
+.btn.ghost{color:var(--tx2);box-shadow:inset 0 0 0 1px var(--ln)}
+.btn.big{height:42px;font-size:13.5px;width:100%}
+.btn.buy{background:var(--up);color:#04170C}.btn.sell{background:var(--dn);color:#1B0306}
+.wchip{white-space:nowrap;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px 0 6px;border-radius:8px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln2);font:500 12px Mono;cursor:pointer}
+.wchip i{width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,var(--am),#5B4BD1)}
+
+/* tape */
+.tape{height:30px;border-bottom:1px solid var(--ln);display:flex;align-items:center;overflow:hidden;background:var(--s1);position:sticky;top:52px;z-index:19}
+.tape .lbl{height:100%;display:flex;align-items:center;gap:8px;padding:0 14px;font:600 10px Mono;letter-spacing:.12em;color:var(--am);border-right:1px solid var(--ln);background:var(--bg);flex:none}
+.tape .row{display:flex;gap:28px;padding-left:18px;white-space:nowrap;font:500 11.5px Mono;color:var(--tx2);overflow:hidden;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.tape .ev{cursor:pointer}
+.tape .ev b{color:var(--tx);font-weight:500}
+.tape .ev .t{color:var(--mu);margin-right:8px}
+.tape .ev .k{color:var(--am)} .tape .ev .k.up{color:var(--up)} .tape .ev .k.dn{color:var(--dn)}
+.tape .ev.new{animation:flash 1.6s ease-out}
+@keyframes flash{from{color:var(--am2)}to{}}
+
+/* layout */
+.app{display:grid;grid-template-columns:minmax(0,1fr) var(--side);min-height:calc(100vh - 82px)}
+.app.full{grid-template-columns:minmax(0,1fr)}
+.app.full .side{display:none}
+.main{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--ln)}
+.side{display:flex;flex-direction:column;gap:12px;padding:14px;background:var(--bg);position:sticky;top:82px;align-self:start;max-height:calc(100vh - 82px);overflow:auto;scrollbar-width:thin}
+
+/* firm strip */
+.firm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;padding:22px 22px 20px;border-bottom:1px solid var(--ln);
+  background:radial-gradient(900px 220px at 0% 0%,var(--amg),transparent 60%),var(--bg)}
+.kick{font:500 10.5px Mono;letter-spacing:.14em;color:var(--mu);text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.kick i{width:16px;height:1px;background:var(--am)}
+.h1{font:400 44px/1 Serif;letter-spacing:-.01em;margin:12px 0 10px;color:var(--tx)}
+.h1 em{font-style:italic;color:var(--am)}
+.sub{max-width:560px;color:var(--tx2);font-size:13.5px;line-height:1.5}
+.sub b{color:var(--tx);font-weight:500}
+.ticket{display:grid;grid-template-columns:repeat(4,auto);border:1px solid var(--ln2);border-radius:10px;background:var(--s1);overflow:hidden}
+.ticket>div{padding:11px 16px 12px;border-right:1px solid var(--ln);min-width:122px}
+.ticket>div:last-child{border-right:0;background:var(--amd)}
+.ticket .n{font:500 10px Mono;color:var(--mu);letter-spacing:.08em}
+.ticket .t{font:500 12px Plex;color:var(--tx2);margin:6px 0 3px}
+.ticket .v{font:600 15px Mono;color:var(--tx)}
+.ticket>div:last-child .v{color:var(--am)}
+
+/* section heads */
+.ph{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.ph h2{font:600 15px Cond;letter-spacing:.06em;text-transform:uppercase}
+.ph .note{font:500 11px Mono;color:var(--mu)}
+.ph .tools{margin-left:auto;display:flex;align-items:center;gap:10px;font:500 11px Mono;color:var(--mu)}
+.seg{display:flex;border:1px solid var(--ln2);border-radius:7px;overflow:hidden;flex:none}
+.seg button{padding:5px 9px;font:500 11.5px Mono;color:var(--tx2);border-right:1px solid var(--ln)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--amd);color:var(--am)}
+.seg button:disabled{opacity:.35}
+
+/* pulse lanes */
+.cols{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--ln)}
+.col:last-child{border-right:0}
+.ch{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--ln);background:var(--s1);position:sticky;top:82px;z-index:2}
+.ch .nm{font:600 12.5px Plex}
+.ch .ct{font:500 11px Mono;color:var(--mu);background:var(--s3);padding:2px 7px;border-radius:5px}
+.ch .rule{margin-left:auto;font:500 10.5px Mono;color:var(--mu)}
+.coin{display:grid;grid-template-columns:38px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--ln);cursor:pointer}
+.coin:hover{background:var(--s1)}
+.coin.fresh{animation:rowin .9s ease-out}
+@keyframes rowin{from{background:var(--amd)}to{}}
+.av{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font:700 13px Cond;letter-spacing:.04em;position:relative;flex:none;overflow:hidden;background:var(--s3);color:var(--tx2)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av:after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.av.sm{width:26px;height:26px;border-radius:6px;font-size:10px}.av.sm:after{border-radius:6px}
+.av.lg{width:52px;height:52px;border-radius:11px;font-size:17px}.av.lg:after{border-radius:11px}
+.cn{min-width:0}
+.cn .a{display:flex;gap:7px;align-items:baseline;min-width:0}
+.cn .tk{font:600 13px Plex;white-space:nowrap}
+.cn .nm{font:400 12px Plex;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn .b{display:flex;gap:10px;margin-top:4px;font:500 11px Mono;color:var(--mu);white-space:nowrap}
+.cn .b .g{color:var(--tx2)}
+.stat{text-align:right;min-width:92px}
+.stat .mc{font:500 13px Mono}
+.bar{height:4px;border-radius:3px;background:var(--s3);margin-top:6px;overflow:hidden;width:92px;margin-left:auto}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--am),var(--am2));border-radius:3px}
+.stat .pc{font:500 11px Mono;color:var(--mu);margin-top:4px}
+.stat .pc.up{color:var(--up)}.stat .pc.dn{color:var(--dn)}
+.qb{height:30px;padding:0 10px;border-radius:7px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln2);font:600 11.5px Mono;color:var(--tx);display:flex;align-items:center;gap:6px}
+.qb:hover{box-shadow:inset 0 0 0 1px var(--aml);background:var(--amd)}
+.qb svg{color:var(--am)}
+.empty{padding:28px 18px;text-align:center;color:var(--mu);font:500 12px Mono;line-height:1.6}
+.empty b{display:block;color:var(--tx2);font:500 13.5px Plex;margin-bottom:4px}
+.skel{height:59px;border-bottom:1px solid var(--ln);background:linear-gradient(90deg,transparent,var(--s1),transparent);background-size:200% 100%;animation:sk 1.4s infinite}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* cards (side + pages) */
+.card{border:1px solid var(--ln2);border-radius:12px;background:var(--s1)}
+.card .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.card .hd h3{font:600 12px Cond;letter-spacing:.12em;text-transform:uppercase}
+.card .hd .st{margin-left:auto;font:600 10px Mono;letter-spacing:.08em;padding:4px 7px;border-radius:5px;background:var(--s3);color:var(--tx2);white-space:nowrap}
+.st.live{background:var(--amd)!important;color:var(--am)!important}
+.st.pass{background:var(--upd)!important;color:var(--up)!important}
+.st.blown,.st.closed{background:var(--dnd)!important;color:var(--dn)!important}
+.eq{padding:14px 14px 4px}
+.eq .l{font:500 10.5px Mono;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
+.eq .v{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.eq .v b{font:500 36px/1 Mono;letter-spacing:-.02em}
+.eq .v span{font:500 13px Mono;color:var(--mu)}
+.eq .pl{font:500 12px Mono;color:var(--mu);margin-top:6px}
+.rail{padding:16px 14px 8px}
+.track{position:relative;height:10px;border-radius:5px;background:var(--s3)}
+.track .blownz{position:absolute;left:0;top:0;bottom:0;width:50%;border-radius:5px 0 0 5px;background:repeating-linear-gradient(135deg,var(--dnd) 0 6px,transparent 6px 12px)}
+.track .goal{position:absolute;right:0;top:0;bottom:0;width:50%;border-radius:0 5px 5px 0;background:linear-gradient(90deg,transparent,rgba(46,212,122,.16))}
+.track .edge{position:absolute;top:-5px;bottom:-5px;width:2px;border-radius:1px}
+.track .edge.l{left:0;background:var(--dn)} .track .edge.r{right:0;background:var(--up)}
+.track .now{position:absolute;top:-7px;transform:translateX(-50%);width:14px;height:24px;border-radius:4px;background:var(--tx);box-shadow:0 0 0 3px var(--s1);transition:left .5s}
+.ticks{display:flex;justify-content:space-between;margin-top:12px;font:500 10.5px Mono}
+.ticks div:nth-child(1){color:var(--dn)} .ticks div:nth-child(2){color:var(--tx2);text-align:center} .ticks div:nth-child(3){color:var(--up);text-align:right}
+.ticks small{display:block;color:var(--mu);font-size:9.5px;letter-spacing:.08em;margin-bottom:2px}
+.rules{padding:6px 14px 4px}
+.r{display:grid;grid-template-columns:16px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed var(--ln);font-size:12.5px;color:var(--tx2)}
+.r:first-child{border-top:0}
+.r .ic{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ln2);position:relative}
+.r .ic.ok{border-color:var(--am);background:var(--amd)}
+.r .ic.ok:after{content:"";position:absolute;left:3.5px;top:1px;width:4px;height:7px;border:solid var(--am);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.r .c{font:500 11.5px Mono;color:var(--mu)}
+.cta{padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.cta .fine{font:500 10.5px Mono;color:var(--mu);text-align:center;line-height:1.5}
+.kv .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--ln);font-size:12.5px;color:var(--tx2)}
+.kv .row:first-child{border-top:0}
+.kv .row b{font:500 12.5px Mono;color:var(--tx);text-align:right}
+.kv .row b.am{color:var(--am)}
+.wallbox{margin:4px 14px 14px;border:1px dashed var(--ln2);border-radius:9px;padding:12px;text-align:center;font:500 11.5px Mono;color:var(--mu)}
+.wallbox b{display:block;color:var(--tx2);font:500 13px Plex;margin-bottom:3px}
+.booksw{display:flex;gap:6px;padding:12px 14px 0}
+.booksw button{flex:1;padding:8px 0;border-radius:8px;font:600 11.5px Plex;color:var(--tx2);background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln)}
+.booksw button.on{color:var(--am);background:var(--amd);box-shadow:inset 0 0 0 1px var(--aml)}
+.booksw button.on.f{color:var(--up);background:var(--upd);box-shadow:inset 0 0 0 1px rgba(46,212,122,.35)}
+
+/* pages */
+.page{padding:20px 22px 40px;display:flex;flex-direction:column;gap:16px;max-width:1280px;width:100%}
+.page h1{font:400 34px/1.05 Serif}
+.page h1 em{font-style:italic;color:var(--am)}
+.page .lead{color:var(--tx2);font-size:13.5px;max-width:720px;line-height:1.55}
+.app.full .page{margin:0 auto}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ln2);border-radius:12px;background:var(--s1);overflow:hidden}
+.stats>div{padding:14px 16px;border-right:1px solid var(--ln)}
+.stats>div:last-child{border-right:0}
+.stats .l{font:500 10px Mono;letter-spacing:.1em;color:var(--mu);text-transform:uppercase}
+.stats .v{font:500 22px Mono;margin-top:6px}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+table.t th{text-align:left;font:500 10px Mono;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);padding:9px 14px;border-bottom:1px solid var(--ln);white-space:nowrap}
+table.t td{padding:10px 14px;border-bottom:1px solid var(--ln);color:var(--tx2);white-space:nowrap}
+table.t td.num,table.t th.num{text-align:right}
+table.t tr:last-child td{border-bottom:0}
+table.t tr.click{cursor:pointer}
+table.t tr.click:hover td{background:var(--s2)}
+.tag{display:inline-flex;align-items:center;gap:6px;font:600 10px Mono;letter-spacing:.06em;padding:3px 7px;border-radius:5px;background:var(--s3);color:var(--tx2);text-transform:uppercase}
+.tag.fs{background:var(--amd);color:var(--am)} .tag.mig{background:var(--upd);color:var(--up)} .tag.low{background:var(--dnd);color:var(--dn)}
+.who{display:flex;align-items:center;gap:9px;font:500 12px Mono;color:var(--tx)}
+.who i{width:22px;height:22px;border-radius:6px;flex:none}
+.spark{display:block;width:100%;height:120px}
+.link{color:var(--am)}.link:hover{text-decoration:underline}
+
+/* token page */
+.thead{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.thead .ttl{display:flex;flex-direction:column;gap:3px;min-width:0}
+.thead .ttl b{font:600 18px Plex;display:flex;align-items:center;gap:8px}
+.thead .ttl > span{font:500 11.5px Mono;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px}
+.thead .ks{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.thead .ks div{font:500 10px Mono;letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+.thead .ks div b{display:block;font:500 15px Mono;color:var(--tx);letter-spacing:0;text-transform:none;margin-top:4px}
+.chartbox{position:relative;height:440px;border-bottom:1px solid var(--ln)}
+.chartbox .lw{position:absolute;inset:0}
+.chartbox canvas.bub{position:absolute;inset:0;pointer-events:none;z-index:3}
+.chartbar{display:flex;align-items:center;gap:10px;padding:8px 18px;border-bottom:1px solid var(--ln);font:500 11px Mono;color:var(--mu)}
+.chartbar .lg{margin-left:auto;display:flex;gap:12px;align-items:center}
+.chartbar .lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.chartmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mu);font:500 12px Mono;z-index:4;pointer-events:none}
+.trades .tr{display:grid;grid-template-columns:54px 46px 1fr auto auto;gap:10px;padding:7px 18px;border-bottom:1px solid var(--ln);font:500 11.5px Mono;color:var(--tx2);align-items:center}
+.trades .tr.fresh{animation:rowin 1.2s ease-out}
+.panel{padding:14px;display:flex;flex-direction:column;gap:12px}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border-radius:9px;padding:3px;box-shadow:inset 0 0 0 1px var(--ln)}
+.tabs2 button{padding:8px 0;border-radius:7px;font:600 12.5px Plex;color:var(--tx2)}
+.tabs2 button.on.b{background:var(--upd);color:var(--up)} .tabs2 button.on.s{background:var(--dnd);color:var(--dn)}
+.amt{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:9px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln2)}
+.amt input{flex:1;min-width:0;background:none;border:0;outline:0;font:500 17px Mono}
+.amt span{font:500 12px Mono;color:var(--mu)}
+.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.presets button{padding:7px 0;border-radius:7px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln);font:500 11.5px Mono;color:var(--tx2)}
+.presets button:hover{color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln2)}
+.est{display:flex;flex-direction:column;gap:6px;font:500 11.5px Mono;color:var(--mu)}
+.est div{display:flex;justify-content:space-between}
+.est b{color:var(--tx2);font-weight:500}
+.why{font:500 11.5px Mono;line-height:1.5;padding:9px 11px;border-radius:8px;background:var(--dnd);color:var(--dn)}
+.why.ok{background:var(--amd);color:var(--am)}
+.input{display:flex;gap:8px}
+.input input{flex:1;min-width:0;height:38px;padding:0 12px;border-radius:9px;background:var(--bg);border:1px solid var(--ln2);outline:0;font:500 12.5px Mono}
+.input input:focus{border-color:var(--aml)}
+
+/* toast + modal */
+.toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.toast{min-width:260px;max-width:380px;padding:11px 14px;border-radius:10px;background:var(--s3);box-shadow:0 0 0 1px var(--ln2),0 12px 30px rgba(0,0,0,.5);font:500 12.5px Plex;animation:tin .25s ease-out}
+.toast.err{box-shadow:0 0 0 1px rgba(255,79,94,.4),0 12px 30px rgba(0,0,0,.5)}
+.toast.ok{box-shadow:0 0 0 1px var(--aml),0 12px 30px rgba(0,0,0,.5)}
+.toast small{display:block;color:var(--mu);font:500 11px Mono;margin-top:3px}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+.modal{position:fixed;inset:0;background:rgba(5,5,6,.72);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:70;padding:16px}
+.modal .box{width:min(680px,100%);border-radius:14px;background:var(--s1);box-shadow:0 0 0 1px var(--ln2);padding:18px;display:flex;flex-direction:column;gap:14px}
+.modal .box h3{font:400 26px Serif}
+.modal img{width:100%;border-radius:10px;box-shadow:0 0 0 1px var(--ln2)}
+.wallets{display:flex;flex-direction:column;gap:8px}
+.wallets button{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--ln);font:600 13px Plex;text-align:left}
+.wallets button:hover{box-shadow:inset 0 0 0 1px var(--aml)}
+.wallets button small{margin-left:auto;font:500 11px Mono;color:var(--mu)}
+
+/* mobile */
+.mbar{display:none}
+@media (max-width:1180px){ .firmtag{display:none} .pill.sol{display:none} }
+@media (max-width:1020px){ .ticket{display:none} .nav a{padding:9px 8px} .pill.dw{display:none} }
+@media (max-width:760px){
+  .nav,.btn.buydesk,.firmtag{display:none}
+  .top{padding:0 12px;gap:10px;height:54px}
+  .tape{top:54px}
+  .tape .lbl{padding:0 10px}
+  .app{display:flex;flex-direction:column;min-height:0}
+  .main{display:contents}
+  .firm{order:1;display:block;padding:18px 16px 16px}
+  .h1{font-size:38px;line-height:1.02}
+  .side{order:2;position:static;max-height:none;padding:14px 12px 2px;overflow:visible}
+  .mtabs{order:3}
+  .cols{order:5;display:block}
+  .col.hidem{display:none}
+  .ch{top:84px}
+  .ph{order:4;padding:10px 12px}
+  .ph .note{display:none}
+  .coin{padding:11px 14px;gap:10px}
+  .cn .b span:nth-child(3){display:none}
+  .stat{min-width:78px}.bar{width:78px}
+  .qb{padding:0 9px}
+  .r{padding:6px 0;font-size:12px}
+  .page{padding:16px 14px 90px;order:1}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats>div{border-bottom:1px solid var(--ln)}
+  .thead{order:1;padding:12px 14px}.thead .ks{margin-left:0;gap:16px}
+  .chartbar{order:2;padding:8px 14px}.chartbar .lg,.chartbar .cap{display:none}.chartbox{order:3;height:340px}
+  .tpanel{order:2}
+  .trades{order:6}
+  table.t .hm{display:none}
+  .app.tok .side{order:4;padding:12px 12px 4px}.app.tok .ph{order:5}.app.tok .trades{order:6}
+  .app:not(.tok) .side .deskc{display:none}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:62px;padding-bottom:env(safe-area-inset-bottom);background:rgba(9,9,10,.96);border-top:1px solid var(--ln);backdrop-filter:blur(10px);z-index:30}
+  .mbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:500 10.5px Plex;color:var(--mu)}
+  .mbar a.on{color:var(--am)}
+  .mbar svg{width:18px;height:18px}
+  body{padding-bottom:62px}
+  .toasts{left:12px;right:12px;bottom:74px}
+  .toast{min-width:0;max-width:none}
+}
+.mtabs{display:none}
+@media (max-width:760px){ .mtabs{display:flex;gap:6px;padding:12px 12px 10px;border-bottom:1px solid var(--ln)} .mtabs button{flex:1;padding:9px 0;border-radius:8px;font:600 12.5px Plex;color:var(--tx2);background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)} .mtabs button.on{color:var(--am);background:var(--amd);box-shadow:inset 0 0 0 1px var(--aml)} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#/">
+    <div class="mark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="5" width="14" height="2.6" rx=".6" fill="currentColor"/><rect x="2.6" y="7.6" width="2.2" height="6" rx=".5" fill="currentColor"/><rect x="11.2" y="7.6" width="2.2" height="6" rx=".5" fill="currentColor"/><path d="M4 3.6 7 1.8l2.2 1.2L12.4 1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="word">DESK</div>
+    <div class="firmtag">Memecoin prop firm</div>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#/" data-r="pulse">Pulse</a>
+    <a href="#/eval" data-r="eval">Eval</a>
+    <a href="#/tracker" data-r="tracker">Tracker</a>
+    <a href="#/training" data-r="training">Training</a>
+    <a href="#/board" data-r="board">Leaderboard</a>
+    <a href="#/funded" data-r="funded">Funded wall<span class="k" id="navFunded">0</span></a>
+    <a href="/docs.html">Docs</a>
+  </nav>
+  <div class="right">
+    <div class="pill" id="lamp" title="Live data status"><span class="dot wait"></span><b>CONNECTING</b></div>
+    <div class="pill sol">SOL <b id="solPx">–</b></div>
+    <a class="pill dw" href="#/funded" title="The public desk wallet">Desk wallet <b id="deskBal">at launch</b></a>
+    <a class="btn sec buydesk" id="buyDesk" href="#" target="_blank" rel="noopener">Buy $DESK</a>
+    <div id="wslot"><button class="btn pri" data-act="connect">Connect wallet</button></div>
+  </div>
+</header>
+
+<div class="tape"><div class="lbl"><span class="dot am"></span>TAPE</div><div class="row" id="tape"></div></div>
+
+<div class="app" id="app">
+  <div class="main" id="view"></div>
+  <aside class="side" id="side"></aside>
+</div>
+
+<nav class="mbar" id="mbar">
+  <a href="#/" data-r="pulse"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12l4-4 3 3 7-7"/><path d="M12 4h4v4"/></svg>Pulse</a>
+  <a href="#/eval" data-r="eval"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M5 11h3M5 8h8"/></svg>Eval</a>
+  <a href="#/tracker" data-r="tracker"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg>Tracker</a>
+  <a href="#/board" data-r="board"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 15V8M9 15V3M15 15v-5"/></svg>Board</a>
+  <a href="#/funded" data-r="funded"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="14" height="2.5" rx=".5"/><path d="M4 9.5V15M14 9.5V15"/></svg>Desk</a>
+</nav>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="/lib/charts.js"></script>
+<script>
+/* ======================================================================
+   DESK · fill these in at launch
+   ====================================================================== */
+const CONFIG = {
+  ca: "",                 // $DESK contract address. Empty = "CA posted here and on X at launch"
+  x: "",                  // X profile, e.g. https://x.com/TradeTheDesk
+  site: "",               // e.g. https://desk.fun
+  dexscreener: "",        // DexScreener link for $DESK (optional)
+  deskWallet: "",         // public desk wallet (the site also reads DESK_WALLET from the server)
+  rules: { start: 10, target: 30, blown: 30, maxPct: 25, minTrades: 10, minDays: 2, minCurve: 80, fee: 1, cooldownH: 8, alloc: 0.25, split: 80 }
+};
+/* ====================================================================== */
+
+const R = CONFIG.rules, TARGET = R.start * (1 + R.target / 100), FLOOR = R.start * (1 - R.blown / 100);
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const isAddr = s => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(String(s || "").trim());
+const LS = { get(k, d){ try { const v = localStorage.getItem("desk." + k); return v == null ? d : JSON.parse(v); } catch (e){ return d; } }, set(k, v){ try { localStorage.setItem("desk." + k, JSON.stringify(v)); } catch (e){} } };
+const F = {
+  sol: v => v == null || !isFinite(v) ? "–" : (+v).toFixed(2),
+  sol4: v => v == null || !isFinite(v) ? "–" : (+v).toFixed(4),
+  usd(v){ if (v == null || !isFinite(v)) return "–"; v = +v; const a = Math.abs(v); return (v < 0 ? "-$" : "$") + (a >= 1e9 ? (a / 1e9).toFixed(2) + "B" : a >= 1e6 ? (a / 1e6).toFixed(2) + "M" : a >= 1e3 ? (a / 1e3).toFixed(1) + "K" : a.toFixed(a < 10 ? 2 : 0)); },
+  pct: v => v == null || !isFinite(v) ? "–" : (v >= 0 ? "+" : "") + (+v).toFixed(1) + "%",
+  short: w => w ? w.slice(0, 4) + "…" + w.slice(-4) : "–",
+  ago(t){ if (!t) return "–"; const s = Math.max(0, (Date.now() - t) / 1000); return s < 60 ? Math.floor(s) + "s" : s < 3600 ? Math.floor(s / 60) + "m" : s < 86400 ? Math.floor(s / 3600) + "h" : Math.floor(s / 86400) + "d"; },
+  time: t => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }),
+  date: t => new Date(t).toLocaleDateString([], { month: "short", day: "numeric" }),
+  tok(v){ v = +v; return v >= 1e9 ? (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? (v / 1e3).toFixed(1) + "K" : v.toFixed(2); }
+};
+const cls = v => v > 0 ? "up" : v < 0 ? "dn" : "";
+const solscan = (sig, kind = "tx") => `https://solscan.io/${kind}/${sig}`;
+const hue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 360; };
+const ident = w => `<i style="background:linear-gradient(135deg,hsl(${hue(w)} 60% 62%),hsl(${(hue(w) + 60) % 360} 55% 38%))"></i>`;
+function avatar(c, size = ""){
+  const t = esc(String(c.sym || "?").slice(0, 2).toUpperCase());
+  const h = hue(c.sym || c.m || "x");
+  const style = `background:hsl(${h} 30% 14%);color:hsl(${h} 70% 72%)`;
+  return c.img ? `<div class="av ${size}" style="${style}"><span>${t}</span><img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0"></div>`
+               : `<div class="av ${size}" style="${style}">${t}</div>`;
+}
+const bolt = `<svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M6 0 0 7h4l-1 5 7-8H6z" fill="currentColor"/></svg>`;
+
+/* ---------------- state ---------------- */
+const S = {
+  w: LS.get("w", null), token: LS.get("token", null),
+  me: null, desk: null, pulse: null, solUsd: null,
+  book: LS.get("book", "eval"), size: LS.get("size", 0.5),
+  route: { name: "pulse" }, quotes: {}, meta: LS.get("meta", {}),
+  tracked: LS.get("tracked", []), train: LS.get("train", null),
+  lane: "fs", feed: "wait", wsOk: false, tape: [], seen: new Set()
+};
+function books(){
+  const b = [];
+  if (S.me && S.me.funded && S.me.funded.st === "live") b.push("funded");
+  if (S.me && S.me.current) b.push("eval");
+  b.push("train");
+  return b;
+}
+function activeBook(){ const b = books(); return b.includes(S.book) ? S.book : b[0]; }
+const bookName = b => ({ eval: "Eval", funded: "Funded", train: "Training" }[b]);
+function bookData(b = activeBook()){
+  if (b === "eval") return S.me && S.me.current;
+  if (b === "funded") return S.me && S.me.funded;
+  return trainView();
+}
+function rememberMeta(c){ if (!c || !c.m) return; const cur = S.meta[c.m] || {}; S.meta[c.m] = { sym: c.sym || cur.sym, name: c.name || cur.name, img: c.img || cur.img }; }
+
+/* ---------------- network ---------------- */
+async function api(path, opt){
+  const r = await fetch(path, opt);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error || `Network error (${r.status})`), { status: r.status, body: j });
+  return j;
+}
+const post = (p, b) => api(p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
+async function ext(url){
+  try { const r = await fetch(url, { headers: { accept: "application/json" } }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+  catch (e){ return api("/api/gt?u=" + encodeURIComponent(url)); }
+}
+
+/* ---------------- toasts + modal ---------------- */
+function toast(msg, kind = "", sub = ""){
+  const el = document.createElement("div"); el.className = "toast " + kind;
+  el.innerHTML = esc(msg) + (sub ? `<small>${sub}</small>` : "");
+  $("#toasts").appendChild(el); setTimeout(() => el.remove(), kind === "err" ? 6000 : 4200);
+}
+function modal(html){
+  const m = document.createElement("div"); m.className = "modal"; m.innerHTML = `<div class="box">${html}</div>`;
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) m.remove(); });
+  document.body.appendChild(m); return m;
+}
+
+/* ---------------- wallet ---------------- */
+function providers(){
+  const out = [];
+  const ph = (window.phantom && window.phantom.solana) || (window.solana && window.solana.isPhantom ? window.solana : null);
+  if (ph) out.push(["Phantom", ph]);
+  if (window.solflare && window.solflare.isSolflare) out.push(["Solflare", window.solflare]);
+  if (window.backpack && window.backpack.solana) out.push(["Backpack", window.backpack.solana]); else if (window.backpack) out.push(["Backpack", window.backpack]);
+  return out;
+}
+function connect(){
+  const ps = providers();
+  const m = modal(`<h3>Connect a wallet</h3>
+    <p class="lead" style="color:var(--tx2)">You sign one message to prove the wallet is yours. No transaction, no fee. The desk never asks for your key.</p>
+    <div class="wallets">${ps.length ? ps.map((p, i) => `<button data-i="${i}"><span class="who">${ident(p[0])}</span>${p[0]}<small>detected</small></button>`).join("")
+      : `<div class="empty"><b>No Solana wallet found in this browser.</b>Open the site in Phantom, Solflare or Backpack, or install one of them.</div>`}</div>
+    <button class="btn ghost" data-close>Cancel</button>`);
+  $$(".wallets button", m).forEach(b => b.onclick = async () => {
+    const p = ps[+b.dataset.i][1];
+    try {
+      b.disabled = true;
+      const res = await p.connect();
+      const pk = (res && res.publicKey) || p.publicKey;
+      const w = pk.toString();
+      const msg = `Sign in to DESK\nWallet: ${w}\nIssued: ${Date.now()}\nThis signs a message only. No transaction, no fee.`;
+      const signed = await p.signMessage(new TextEncoder().encode(msg), "utf8");
+      const sigBytes = signed.signature || signed;
+      const sig = btoa(String.fromCharCode(...sigBytes));
+      const r = await post("/api/auth", { w, msg, sig });
+      S.w = r.w; S.token = r.token; LS.set("w", S.w); LS.set("token", S.token);
+      m.remove(); toast("Wallet connected", "ok", F.short(S.w)); await loadMe(); render();
+    } catch (e){ b.disabled = false; toast(e.message || "Couldn't connect", "err"); }
+  });
+}
+function disconnect(){ S.w = null; S.token = null; S.me = null; LS.set("w", null); LS.set("token", null); render(); }
+function renderWallet(){
+  $("#wslot").innerHTML = S.w ? `<div class="wchip" data-act="wmenu" title="${esc(S.w)}">${ident(S.w)}${F.short(S.w)}</div>` : `<button class="btn pri" data-act="connect">Connect wallet</button>`;
+}
+
+/* ---------------- data loops ---------------- */
+async function loadPulse(){
+  try {
+    S.pulse = await api("/api/pulse"); S.feed = "live";
+  } catch (e){
+    try {   // straight to Jupiter if our relay is down
+      const body = { aboutToGraduate: { timeframe: "24h", launchpads: ["pump.fun"], minBondingCurve: R.minCurve }, graduated: { timeframe: "24h", launchpads: ["pump.fun"] } };
+      const j = await fetch("https://datapi.jup.ag/v1/pools/gems", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then(r => r.json());
+      const n = p => { const b = p.baseAsset || {}, s1 = b.stats1h || {}, s5 = b.stats5m || {}; return { m: b.id, sym: (b.symbol || "?").replace(/^\$+/, ""), name: b.name || "", img: b.icon || null, p: +(p.bondingCurve ?? b.bondingCurve) || 0, mcap: +(b.mcap ?? b.fdv) || null, liq: +p.liquidity || null, holders: b.holderCount ?? null, v5: (+s5.buyVolume || 0) + (+s5.sellVolume || 0), ch1: s1.priceChange ?? null, created: Date.parse(b.createdAt) || null, grad: Date.parse(b.graduatedAt) || null }; };
+      S.pulse = { t: Date.now(), source: "jupiter-direct", solUsd: S.solUsd, fs: (j.aboutToGraduate.pools || []).map(n).filter(c => c.p >= R.minCurve && c.p < 100).sort((a, b) => b.p - a.p), mig: (j.graduated.pools || []).map(n).sort((a, b) => (b.grad || 0) - (a.grad || 0)) };
+      S.feed = "live";
+    } catch (e2){ S.feed = S.pulse ? "stale" : "off"; }
+  }
+  if (S.pulse){
+    if (S.pulse.solUsd) S.solUsd = S.pulse.solUsd;
+    [...S.pulse.fs, ...S.pulse.mig].forEach(rememberMeta);
+    S.pulse.fs.forEach(c => { if (!S.seen.has("fs" + c.m)){ S.seen.add("fs" + c.m); if (S.pulseLoaded) pushTape({ t: Date.now(), k: "FINAL STRETCH", sym: c.sym, m: c.m, x: Math.floor(c.p) + "% · " + F.usd(c.mcap) }); } });
+    S.pulse.mig.forEach(c => { if (!S.seen.has("mg" + c.m)){ S.seen.add("mg" + c.m); if (S.pulseLoaded && c.grad && Date.now() - c.grad < 15 * 60e3 && !S.tape.some(e => e.m === c.m && e.k === "MIGRATED")) pushTape({ t: c.grad, k: "MIGRATED", sym: c.sym, m: c.m, x: "→ PumpSwap" }); } });
+    S.pulseLoaded = true;
+    if (!S.tape.length) seedTape();
+  }
+  renderLamp(); renderTop();
+  if (S.route.name === "pulse") renderPulseLanes();
+  if (S.route.name === "token") updateTokenHead();
+  LS.set("meta", Object.fromEntries(Object.entries(S.meta).slice(-300)));
+}
+async function loadDesk(){
+  try { S.desk = await api("/api/desk"); if (S.desk.solUsd) S.solUsd = S.desk.solUsd; } catch (e){}
+  renderTop();
+  if (["board", "funded", "pulse", "token"].includes(S.route.name)) renderRoute(true);
+  renderSide();
+}
+async function loadMe(){
+  if (!S.w){ S.me = null; return; }
+  try { S.me = await api("/api/me?w=" + S.w); } catch (e){}
+  renderSide();
+  if (["eval"].includes(S.route.name)) renderRoute(true);
+}
+
+/* ---------------- PumpPortal websocket: migrations, the open coin's trades, tracked wallets ---------------- */
+let WS = null, wsSubs = { token: null, accounts: [] };
+function wsConnect(){
+  try { WS = new WebSocket("wss://pumpportal.fun/api/data"); } catch (e){ return; }
+  WS.onopen = () => {
+    S.wsOk = true; renderLamp();
+    WS.send(JSON.stringify({ method: "subscribeMigration" }));
+    if (wsSubs.token) WS.send(JSON.stringify({ method: "subscribeTokenTrade", keys: [wsSubs.token] }));
+    if (wsSubs.accounts.length) WS.send(JSON.stringify({ method: "subscribeAccountTrade", keys: wsSubs.accounts }));
+  };
+  WS.onclose = () => { S.wsOk = false; renderLamp(); setTimeout(wsConnect, 4000); };
+  WS.onerror = () => {};
+  WS.onmessage = e => { let d; try { d = JSON.parse(e.data); } catch (x){ return; } onWs(d); };
+}
+function wsSend(o){ if (WS && WS.readyState === 1) WS.send(JSON.stringify(o)); }
+function wsToken(mint){
+  if (wsSubs.token === mint) return;
+  if (wsSubs.token) wsSend({ method: "unsubscribeTokenTrade", keys: [wsSubs.token] });
+  wsSubs.token = mint; if (mint) wsSend({ method: "subscribeTokenTrade", keys: [mint] });
+}
+function wsAccounts(list){
+  const add = list.filter(w => !wsSubs.accounts.includes(w)), del = wsSubs.accounts.filter(w => !list.includes(w));
+  if (del.length) wsSend({ method: "unsubscribeAccountTrade", keys: del });
+  if (add.length) wsSend({ method: "subscribeAccountTrade", keys: add });
+  wsSubs.accounts = list.slice();
+}
+function onWs(d){
+  if (!d || d.message) return;
+  const isTrade = d.txType === "buy" || d.txType === "sell";
+  if (!isTrade && d.mint && (d.txType === "migrate" || d.txType === "migration" || /migrat/i.test(JSON.stringify(d).slice(0, 200)))){
+    const meta = S.meta[d.mint] || {};
+    pushTape({ t: Date.now(), k: "MIGRATED", sym: meta.sym || d.mint.slice(0, 5), m: d.mint, x: "→ PumpSwap" });
+    return;
+  }
+  if (!isTrade) return;
+  if (S.route.name === "token" && d.mint === S.route.mint) tokenLiveTrade(d);
+  if (S.tracked.includes(d.traderPublicKey)) trackerTrade(d);
+}
+
+/* ---------------- tape ---------------- */
+function seedTape(){
+  const mig = (S.pulse.mig || []).filter(c => c.grad).slice(0, 6).map(c => ({ t: c.grad, k: "MIGRATED", sym: c.sym, m: c.m, x: "→ PumpSwap" }));
+  const fs = (S.pulse.fs || []).slice(0, 4).map(c => ({ t: S.pulse.t, k: Math.floor(c.p) + "% CURVE", sym: c.sym, m: c.m, x: F.usd(c.mcap) }));
+  S.tape = [...fs, ...mig].sort((a, b) => b.t - a.t); renderTape();
+}
+function pushTape(e){ e.fresh = true; S.tape.unshift(e); S.tape = S.tape.slice(0, 24); renderTape(); }
+function renderTape(){
+  $("#tape").innerHTML = S.tape.map(e => `<span class="ev ${e.fresh ? "new" : ""}" data-go="${esc(e.m || "")}"><span class="t">${F.time(e.t)}</span><span class="k ${e.c || ""}">${esc(e.k)}</span> <b>${esc(e.sym)}</b> ${esc(e.x || "")}</span>`).join("")
+    || `<span class="ev"><span class="t">--:--</span>Waiting for the first market event…</span>`;
+  S.tape.forEach(e => e.fresh = false);
+}
+
+/* ---------------- top bar ---------------- */
+function renderLamp(){
+  const st = S.feed === "live" ? (S.wsOk ? ["", "LIVE"] : ["", "LIVE"]) : S.feed === "stale" ? ["wait", "DELAYED"] : S.feed === "off" ? ["off", "OFFLINE"] : ["wait", "CONNECTING"];
+  $("#lamp").innerHTML = `<span class="dot ${st[0]}"></span><b>${st[1]}</b>`;
+  $("#lamp").title = `Coin feed: ${S.feed}. Live trades: ${S.wsOk ? "connected" : "reconnecting"}.`;
+}
+function renderTop(){
+  $("#solPx").textContent = S.solUsd ? "$" + S.solUsd.toFixed(2) : "–";
+  const d = S.desk && S.desk.desk;
+  $("#deskBal").textContent = d && d.wallet ? (d.sol != null ? F.sol(d.sol) + " SOL" : F.short(d.wallet)) : "at launch";
+  $("#navFunded").textContent = S.desk ? S.desk.stats.funded : 0;
+  const b = $("#buyDesk");
+  if (CONFIG.ca){ b.href = CONFIG.ca.endsWith("pump") ? "https://pump.fun/coin/" + CONFIG.ca : "https://raydium.io/launchpad/token/?mint=" + CONFIG.ca; b.textContent = "Buy $DESK"; }
+  else { b.removeAttribute("href"); b.textContent = "$DESK at launch"; b.style.opacity = .7; }
+  renderWallet();
+}
+
+/* ---------------- the side column: eval card + desk card ---------------- */
+function railHtml(eq){
+  const pos = Math.max(0, Math.min(100, (eq - FLOOR) / (TARGET - FLOOR) * 100));
+  return `<div class="rail"><div class="track"><div class="blownz"></div><div class="goal"></div><div class="edge l"></div><div class="edge r"></div><div class="now" style="left:${pos}%"></div></div>
+    <div class="ticks"><div><small>BLOWN</small>${FLOOR.toFixed(2)}</div><div><small>START</small>${R.start.toFixed(2)}</div><div><small>TARGET</small>${TARGET.toFixed(2)}</div></div></div>`;
+}
+function rulesHtml(b){
+  const closed = b ? b.closed : 0, days = b ? b.days : 0;
+  return `<div class="rules">
+    <div class="r"><span class="ic ${closed >= R.minTrades ? "ok" : ""}"></span><span>Closed trades</span><span class="c">${closed} / ${R.minTrades}</span></div>
+    <div class="r"><span class="ic ${days >= R.minDays ? "ok" : ""}"></span><span>Trading days</span><span class="c">${days} / ${R.minDays}</span></div>
+    <div class="r"><span class="ic ok"></span><span>Max ${R.maxPct}% of equity in one coin</span><span class="c">${F.sol((b ? b.eq : R.start) * R.maxPct / 100)}</span></div>
+    <div class="r"><span class="ic ok"></span><span>Final Stretch + Migrated only</span><span class="c">on</span></div>
+    <div class="r"><span class="ic ok"></span><span>${R.fee}% fee per fill, priced with impact</span><span class="c">on</span></div></div>`;
+}
+function evalCard(){
+  const me = S.me, cur = me && me.current, f = me && me.funded && me.funded.st === "live" ? me.funded : null;
+  if (f && activeBook() === "funded") return fundedCard(f);
+  const eq = cur ? cur.eq : R.start;
+  const st = cur ? (cur.ready && eq >= TARGET ? "PASSING" : "LIVE") : me && me.cool ? "COOLDOWN" : "NOT STARTED";
+  const cool = me && me.cool;
+  const cta = !S.w ? `<button class="btn pri big" data-act="connect">Connect wallet to start</button><div class="fine">Free · ${R.start} paper SOL · no deposit</div>`
+    : cur ? `<a class="btn sec big" href="#/eval">Open your eval</a><div class="fine">${cur.open} open · ${cur.n} fills${eq >= TARGET && !cur.ready ? " · target hit, finish the trades and days" : ""}</div>`
+    : cool ? `<button class="btn sec big" disabled>Cooldown · ${coolLeft(cool)}</button><div class="fine">Blown at ${FLOOR} SOL · new eval after ${R.cooldownH}h cooldown</div>`
+    : `<button class="btn pri big" data-act="start">Start eval · free</button><div class="fine">Blown at ${FLOOR} SOL · new eval after ${R.cooldownH}h cooldown</div>`;
+  return `<div class="card">
+    <div class="hd"><h3>Your eval</h3><span class="st ${cur ? "live" : ""}">${st}</span></div>
+    <div class="eq"><div class="l">Paper equity</div><div class="v"><b>${F.sol(eq)}</b><span>SOL</span></div>
+      <div class="pl">P&amp;L <span class="${cls(eq - R.start)}">${(eq - R.start >= 0 ? "+" : "") + F.sol(eq - R.start)} · ${F.pct((eq / R.start - 1) * 100)}</span> · ${cur ? cur.open : 0} open</div></div>
+    ${railHtml(eq)}${rulesHtml(cur)}<div class="cta">${cta}</div></div>`;
+}
+function fundedCard(f){
+  return `<div class="card">
+    <div class="hd"><h3>Funded book</h3><span class="st pass">REAL SOL</span></div>
+    <div class="eq"><div class="l">Book equity · copied at ${F.sol(f.alloc)} SOL</div><div class="v"><b>${F.sol(f.eq)}</b><span>SOL</span></div>
+      <div class="pl">Book <span class="${cls(f.pnl)}">${F.pct(f.pnl)}</span> · real realized <span class="${cls(f.real.realized)}">${F.sol4(f.real.realized)} SOL</span></div></div>
+    ${railHtml(f.eq)}
+    <div class="kv"><div class="row"><span>Real SOL in trades</span><b>${F.sol4(f.real.open)}</b></div>
+      <div class="row"><span>Paid out to you</span><b class="am">${F.sol4(f.real.paid)} SOL</b></div>
+      <div class="row"><span>Next payout (80%)</span><b>${S.me && S.me.nextSettle ? F.date(S.me.nextSettle) + " 00:05 UTC" : "Monday"}</b></div></div>
+    <div class="cta"><a class="btn sec big" href="#/eval">Open funded book</a><div class="fine">Closes at ${FLOOR} SOL book equity</div></div></div>`;
+}
+function coolLeft(t){ const m = Math.max(0, Math.ceil((t - Date.now()) / 6e4)); return `${Math.floor(m / 60)}h ${m % 60}m`; }
+function deskCard(){
+  const d = S.desk, w = (d && d.desk && d.desk.wallet) || CONFIG.deskWallet;
+  const funded = d ? d.stats.funded : 0;
+  return `<div class="card"><div class="hd"><h3>The desk</h3><span class="st">${d && d.ctl.brake ? "BRAKE ON" : "PUBLIC WALLET"}</span></div><div class="kv">
+    <div class="row"><span>Desk wallet</span><b>${w ? `<a class="link" href="${solscan(w, "account")}" target="_blank" rel="noopener">${F.short(w)}</a>${d && d.desk.sol != null ? " · " + F.sol(d.desk.sol) + " SOL" : ""}` : "live at launch"}</b></div>
+    <div class="row"><span>Allocation per funded trader</span><b>${F.sol(d ? d.ctl.alloc : R.alloc)} SOL</b></div>
+    <div class="row"><span>Profit split, every week</span><b class="am">${R.split} / ${100 - R.split}</b></div>
+    <div class="row"><span>Funded traders</span><b>${funded}</b></div></div>
+    ${funded ? `<div class="wallbox"><b>${funded} trader${funded > 1 ? "s" : ""} on the desk.</b><a class="link" href="#/funded">See the funded wall →</a></div>`
+             : `<div class="wallbox"><b>The funded wall is empty.</b>First trader to pass gets the first seat.</div>`}</div>`;
+}
+function renderSide(){
+  const side = $("#side"); if (!side || $("#app").classList.contains("full")) return;
+  if (S.route.name === "token") side.innerHTML = tradePanel() + evalCard();
+  else side.innerHTML = evalCard() + deskCard().replace('<div class="card">', '<div class="card deskc">');
+  if (S.route.name === "token") bindTradePanel();
+}
+
+/* ---------------- pulse ---------------- */
+function pulseView(){
+  return `<section class="firm">
+      <div><div class="kick"><i></i>Paper eval → real SOL</div>
+        <h1 class="h1">Prove it on paper.<br><em>Trade the desk.</em></h1>
+        <p class="sub">Pass a ${R.start} SOL paper eval on live pump.fun prices. Once you're funded, the desk wallet copies every trade you make with <b>real SOL</b> and pays you <b>${R.split}% of the profit every week</b>. You never touch the key.</p></div>
+      <div class="ticket">
+        <div><div class="n">01 · EVAL</div><div class="t">Paper account</div><div class="v">${R.start} SOL</div></div>
+        <div><div class="n">02 · PASS</div><div class="t">Hit the target</div><div class="v">+${R.target}%</div></div>
+        <div><div class="n">03 · FUNDED</div><div class="t">Desk copies you</div><div class="v">real SOL</div></div>
+        <div><div class="n">04 · PAYOUT</div><div class="t">Your split, weekly</div><div class="v">${R.split}%</div></div></div>
+    </section>
+    <div class="mtabs"><button data-lane="fs" class="${S.lane === "fs" ? "on" : ""}">Final Stretch</button><button data-lane="mig" class="${S.lane === "mig" ? "on" : ""}">Migrated</button><button data-go-r="training">Training</button></div>
+    <div class="ph"><h2>Pulse</h2><span class="note">Only these two lanes count in the eval</span>
+      <div class="tools">Book ${bookSeg()} Size <div class="seg" id="sizeSeg">${[0.25, 0.5, 1, 2].map(v => `<button data-size="${v}" class="${S.size === v ? "on" : ""}">${v}</button>`).join("")}</div> SOL</div></div>
+    <div class="cols">
+      <div class="col ${S.lane === "fs" ? "" : "hidem"}"><div class="ch"><span class="nm">Final Stretch</span><span class="ct" id="fsn">–</span><span class="rule">curve ≥ ${R.minCurve}%</span></div><div id="fs">${skel(7)}</div></div>
+      <div class="col ${S.lane === "mig" ? "" : "hidem"}"><div class="ch"><span class="nm">Migrated</span><span class="ct" id="mgn">–</span><span class="rule">last 24h · PumpSwap</span></div><div id="mg">${skel(7)}</div></div>
+    </div>`;
+}
+const skel = n => Array.from({ length: n }, () => `<div class="skel"></div>`).join("");
+function bookSeg(){
+  const b = books(), a = activeBook();
+  return `<div class="seg">${["eval", "funded", "train"].map(k => `<button data-book="${k}" class="${a === k ? "on" : ""}" ${b.includes(k) || k === "eval" ? "" : "disabled"}>${bookName(k)}</button>`).join("")}</div>`;
+}
+let lastRows = new Set();
+function renderPulseLanes(){
+  if (!$("#fs")) return;
+  const p = S.pulse;
+  if (!p){ if (S.feed === "off"){ $("#fs").innerHTML = $("#mg").innerHTML = `<div class="empty"><b>The coin feed is reconnecting.</b>Prices and lanes come back on their own.</div>`; } return; }
+  const fresh = new Set();
+  const row = (c, mig) => {
+    const k = (mig ? "m" : "f") + c.m; fresh.add(k);
+    const isNew = lastRows.size && !lastRows.has(k);
+    const right = mig
+      ? `<div class="stat"><div class="mc">${F.usd(c.mcap)}</div><div class="pc ${cls(c.ch1)}">${c.ch1 != null ? F.pct(c.ch1) + " 1h" : "–"}</div></div>`
+      : `<div class="stat"><div class="mc">${F.usd(c.mcap)}</div><div class="bar"><i style="width:${Math.min(100, c.p)}%"></i></div><div class="pc">curve ${c.p.toFixed(0)}%</div></div>`;
+    const meta = mig ? `<span>${c.grad ? "migrated " + F.ago(c.grad) : "migrated"}</span><span>${c.holders != null ? c.holders + " holders" : ""}</span><span>liq <span class="g">${F.usd(c.liq)}</span></span>`
+                     : `<span>${F.ago(c.created)}</span><span>${c.holders != null ? c.holders + " holders" : ""}</span><span>5m <span class="g">${F.usd(c.v5)}</span></span>`;
+    return `<div class="coin ${isNew ? "fresh" : ""}" data-go="${c.m}">${avatar(c)}
+      <div class="cn"><div class="a"><span class="tk">${esc(c.sym)}</span><span class="nm">${esc(c.name)}</span></div><div class="b">${meta}</div></div>
+      ${right}<button class="qb" data-qb="${c.m}" title="Paper buy ${S.size} SOL on your ${bookName(activeBook())} book">${bolt}${S.size}</button></div>`;
+  };
+  $("#fs").innerHTML = p.fs.length ? p.fs.map(c => row(c, false)).join("") : `<div class="empty"><b>Nothing in the Final Stretch right now.</b>Coins show up here the moment their curve passes ${R.minCurve}%.</div>`;
+  $("#mg").innerHTML = p.mig.length ? p.mig.map(c => row(c, true)).join("") : `<div class="empty"><b>No migrations in the last 24 hours.</b></div>`;
+  $("#fsn").textContent = p.fs.length; $("#mgn").textContent = p.mig.length;
+  lastRows = fresh;
+}
+
+/* ---------------- quotes + the client-side copy of the fill math (estimates, training lane) ---------------- */
+async function quote(m, force){
+  const q = S.quotes[m];
+  if (!force && q && Date.now() - q.at < 3500) return q;
+  const r = await api("/api/quote?m=" + m);
+  if (r.solUsd) S.solUsd = r.solUsd;
+  const v = Object.assign({ at: Date.now() }, r.q[m]); S.quotes[m] = v;
+  if (v.sym) rememberMeta(v);
+  return v;
+}
+function estBuy(sol, q){ const net = sol * (1 - R.fee / 100), k = q.vSol * q.vTok; const qty = q.vTok - k / (q.vSol + net); return { qty, impact: ((net / qty) / (q.vSol / q.vTok) - 1) * 100 }; }
+function estSell(qty, q){ const k = q.vSol * q.vTok, gross = q.vSol - k / (q.vTok + qty); return { sol: gross * (1 - R.fee / 100), impact: qty > 0 ? (1 - gross / (qty * q.vSol / q.vTok)) * 100 : 0 }; }
+
+/* ---------------- trading ---------------- */
+async function trade(side, mint, amount){
+  const book = activeBook(), meta = S.meta[mint] || {};
+  if (book === "train") return trainTrade(side, mint, amount, meta);
+  if (!S.token){ connect(); return; }
+  if (book === "eval" && !(S.me && S.me.current)){ toast("Start your eval first, or switch to the Training book.", "err"); return; }
+  try {
+    const r = await post("/api/trade", { token: S.token, book, side, mint, sol: side === "buy" ? amount : undefined, frac: side === "sell" ? amount : undefined, meta });
+    if (book === "funded"){ S.me.funded = Object.assign(S.me.funded || {}, r.current); if (r.order) S.me.orders = [r.order, ...(S.me.orders || [])]; }
+    else { S.me = S.me || {}; S.me.current = r.closed ? null : r.current; }
+    const f = r.fill;
+    toast(`${side === "buy" ? "Bought" : "Sold"} ${esc(meta.sym || F.short(mint))} on ${bookName(book)}`, "ok",
+      `${F.sol(f.sol)} SOL · impact ${f.imp.toFixed(2)}% · fee ${R.fee}%${r.order ? " · desk copy " + (r.order.st === "new" ? "queued" : r.order.st + (r.order.err ? ": " + esc(r.order.err) : "")) : ""}`);
+    if (r.closed) await loadMe();
+    renderSide(); if (S.route.name === "eval") renderRoute(true); if (S.route.name === "token") refreshTokenMarkers();
+  } catch (e){
+    if (e.status === 401){ disconnect(); toast("Connect your wallet again.", "err"); return; }
+    toast(e.message, "err");
+  }
+}
+
+/* ---------------- training lane: same rules and math, kept in this browser, never counts ---------------- */
+function trainFresh(){ return { cash: R.start, pos: {}, tr: [], n: 0, closed: 0, days: [], at: Date.now() }; }
+function trainView(){
+  const t = S.train || (S.train = trainFresh());
+  let eq = t.cash; const pos = Object.values(t.pos).map(p => {
+    const q = S.quotes[p.m], val = q && !q.missing ? estSell(p.q, q).sol : p.lastVal || 0;
+    p.lastVal = val; eq += val;
+    return { m: p.m, sym: p.sym, name: p.name, img: p.img, q: p.q, c: p.c, val, pnl: p.c ? (val / p.c - 1) * 100 : 0 };
+  });
+  return { cash: t.cash, eq, pnl: (eq / R.start - 1) * 100, pos, tr: t.tr.slice().reverse(), n: t.n, closed: t.closed, days: t.days.length, open: pos.length };
+}
+async function trainTrade(side, mint, amount, meta){
+  const t = S.train || (S.train = trainFresh());
+  try {
+    const q = await quote(mint, true);
+    if (q.missing) throw new Error(q.notPump ? "Only pump.fun coins can be traded on the desk." : "No live quote for this coin right now.");
+    const day = new Date().toISOString().slice(0, 10);
+    if (side === "buy"){
+      const sol = +amount;
+      if (q.lane === "low") throw new Error(`Only Final Stretch (${R.minCurve}%+) and Migrated coins count. This one is at ${q.prog.toFixed(1)}%.`);
+      if (sol > t.cash + 1e-9) throw new Error(`You have ${t.cash.toFixed(2)} SOL in cash.`);
+      const eq = trainView().eq, p = t.pos[mint] || { m: mint, q: 0, c: 0, sym: meta.sym || q.sym, name: meta.name || q.name, img: meta.img || q.img };
+      const room = eq * R.maxPct / 100 - p.c;
+      if (sol > room + 1e-9) throw new Error(`Max ${R.maxPct}% of equity in one coin. You can add ${Math.max(0, room).toFixed(2)} SOL more here.`);
+      const f = estBuy(sol, q); p.q += f.qty; p.c += sol; t.pos[mint] = p; t.cash -= sol;
+      t.tr.push({ t: Date.now(), s: "b", m: mint, sym: p.sym, sol, imp: f.impact });
+      toast(`Bought ${esc(p.sym || "")} on Training`, "ok", `${F.sol(sol)} SOL · impact ${f.impact.toFixed(2)}% · doesn't count`);
+    } else {
+      const p = t.pos[mint]; if (!p) throw new Error("You don't hold this coin.");
+      const frac = Math.min(1, +amount), qty = frac >= 0.999 ? p.q : p.q * frac, f = estSell(qty, q), cost = frac >= 0.999 ? p.c : p.c * frac;
+      t.cash += f.sol; t.tr.push({ t: Date.now(), s: "s", m: mint, sym: p.sym, sol: f.sol, imp: f.impact, pnl: f.sol - cost });
+      if (frac >= 0.999){ delete t.pos[mint]; t.closed++; } else { p.q -= qty; p.c -= cost; }
+      toast(`Sold ${esc(p.sym || "")} on Training`, "ok", `${F.sol(f.sol)} SOL · P&L ${F.sol(f.sol - cost)}`);
+    }
+    t.n++; if (!t.days.includes(day)) t.days.push(day); t.tr = t.tr.slice(-200);
+    LS.set("train", t); renderSide(); if (["training", "token"].includes(S.route.name)) renderRoute(true);
+  } catch (e){ toast(e.message, "err"); }
+}
+
+/* ---------------- token page ---------------- */
+let CH = null, TK = null;
+function tokenView(m){
+  const meta = S.meta[m] || {};
+  return `<div class="thead" id="thead">${avatar(Object.assign({ m }, meta), "lg")}
+      <div class="ttl"><b>${esc(meta.sym || F.short(m))} <span class="tag" id="laneTag">…</span></b><span>${esc(meta.name || "")} · <a class="link" href="#" data-copy="${m}">${F.short(m)}</a></span></div>
+      <div class="ks"><div>Market cap<b id="tMc">–</b></div><div>Curve<b id="tProg">–</b></div><div>Pool SOL<b id="tLiq">–</b></div><div>Links<b><a class="link" target="_blank" rel="noopener" href="https://pump.fun/coin/${m}">pump</a> · <a class="link" target="_blank" rel="noopener" href="https://dexscreener.com/solana/${m}">dex</a> · <a class="link" target="_blank" rel="noopener" href="${solscan(m, "token")}">scan</a></b></div></div></div>
+    <div class="chartbar"><div class="seg" id="tfSeg">${["1m", "5m", "15m", "1h"].map(t => `<button data-tf="${t}" class="${(TK && TK.tf || "1m") === t ? "on" : ""}">${t}</button>`).join("")}</div><span class="cap">market cap · USD</span>
+      <div class="lg"><span><i style="background:var(--up)"></i>buys</span><span><i style="background:var(--dn)"></i>sells</span><span><i style="background:var(--am)"></i>your fills</span></div></div>
+    <div class="chartbox" id="chartbox"><div class="lw" id="lw"></div><canvas class="bub" id="bub"></canvas><div class="chartmsg" id="chartmsg">Loading candles…</div></div>
+    <div class="ph"><h2>Trades</h2><span class="note">live from pump.fun · bubbles on the chart are sized by SOL</span></div>
+    <div class="trades" id="trades"><div class="empty">Waiting for trades…</div></div>`;
+}
+const TF = { "1m": ["minute", 1, 60], "5m": ["minute", 5, 300], "15m": ["minute", 15, 900], "1h": ["hour", 1, 3600] };
+async function openToken(m){
+  if (CH){ CH.remove(); CH = null; }
+  TK = { m, tf: (TK && TK.tf) || "1m", candles: [], bubbles: [], trades: [], pool: null, amt: S.size, side: "buy" };
+  wsToken(m);
+  const box = $("#lw");
+  CH = LightweightCharts.createChart(box, {
+    autoSize: true, layout: { background: { color: "transparent" }, textColor: "#77756F", fontFamily: "Mono, monospace", fontSize: 11, attributionLogo: false },
+    grid: { vertLines: { color: "rgba(255,255,255,.035)" }, horzLines: { color: "rgba(255,255,255,.035)" } },
+    rightPriceScale: { borderColor: "#212126" }, timeScale: { borderColor: "#212126", timeVisible: true, secondsVisible: false },
+    crosshair: { mode: 0, vertLine: { color: "#55534F", labelBackgroundColor: "#222227" }, horzLine: { color: "#55534F", labelBackgroundColor: "#222227" } }
+  });
+  TK.series = CH.addCandlestickSeries({ upColor: "#2ED47A", downColor: "#FF4F5E", borderVisible: false, wickUpColor: "#2ED47A", wickDownColor: "#FF4F5E",
+    priceFormat: { type: "custom", minMove: 0.01, formatter: v => F.usd(v) } });
+  CH.timeScale().subscribeVisibleLogicalRangeChange(drawBubbles);
+  new ResizeObserver(drawBubbles).observe(box);
+  renderSide();
+  await Promise.all([tokenQuote(), loadCandles()]);
+}
+async function tokenQuote(){
+  if (!TK) return;
+  try {
+    const q = await quote(TK.m, true);
+    if (q.missing){ $("#laneTag").className = "tag low"; $("#laneTag").textContent = q.notPump ? "NOT PUMP.FUN" : "MIGRATING"; return; }
+    const tag = $("#laneTag"); tag.className = "tag " + q.lane; tag.textContent = q.lane === "fs" ? "FINAL STRETCH" : q.lane === "mig" ? "MIGRATED" : `CURVE ${q.prog.toFixed(0)}% · NOT IN EVAL`;
+    $("#tMc").textContent = F.usd(q.mcapUsd); $("#tProg").textContent = q.kind === "curve" ? q.prog.toFixed(1) + "%" : "done";
+    $("#tLiq").textContent = F.sol(q.vSol) + " SOL";
+    if (q.sym) rememberMeta(q);
+    updateTokenHead();
+    updateEstimate();
+  } catch (e){}
+}
+async function loadCandles(){
+  if (!TK) return;
+  const m = TK.m, [kind, agg] = TF[TK.tf];
+  try {
+    if (!TK.pool){
+      const j = await ext(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${m}/pools?page=1`);
+      const pools = (j.data || []).filter(p => /pump/.test(((p.relationships || {}).dex || {}).data?.id || ""));
+      TK.pool = (pools[0] || (j.data || [])[0] || {}).attributes?.address || null;
+    }
+    if (!TK.pool){ $("#chartmsg").textContent = "No candles yet for this coin."; return; }
+    const [o, tr] = await Promise.all([
+      ext(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${TK.pool}/ohlcv/${kind}?aggregate=${agg}&limit=300&currency=usd&token=base`),
+      TK.trades.length ? null : ext(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${TK.pool}/trades`)
+    ]);
+    if (!TK || TK.m !== m) return;
+    const list = ((o.data || {}).attributes || {}).ohlcv_list || [];
+    TK.candles = list.map(c => ({ time: c[0], open: c[1] * 1e9, high: c[2] * 1e9, low: c[3] * 1e9, close: c[4] * 1e9 })).sort((a, b) => a.time - b.time);
+    TK.series.setData(TK.candles);
+    $("#chartmsg").textContent = TK.candles.length ? "" : "No candles yet for this coin.";
+    if (tr){
+      const base = `solana_${m}`;
+      TK.trades = (tr.data || []).map(x => { const a = x.attributes, buy = a.kind === "buy";
+        return { t: Date.parse(a.block_timestamp), side: buy ? "buy" : "sell", usd: +a.volume_in_usd, mc: (buy ? +a.price_to_in_usd : +a.price_from_in_usd) * 1e9, who: a.tx_from_address, sig: a.tx_hash }; })
+        .filter(x => x.mc > 0).sort((a, b) => b.t - a.t).slice(0, 120);
+      TK.bubbles = TK.trades.slice(0, 120).map(x => ({ t: x.t, mc: x.mc, side: x.side, sol: S.solUsd ? x.usd / S.solUsd : x.usd / 140 }));
+      renderTrades();
+    }
+    refreshTokenMarkers(); drawBubbles();
+  } catch (e){ $("#chartmsg").textContent = "Candles are reconnecting…"; }
+}
+function updateTokenHead(){
+  if (!TK) return; const meta = S.meta[TK.m] || {}, b = $("#thead .ttl b"); if (!b || !meta.sym || TK.headSym === meta.sym) return;
+  TK.headSym = meta.sym;
+  const av = $("#thead .av"); if (av) av.outerHTML = avatar(Object.assign({ m: TK.m }, meta), "lg");
+  b.firstChild.textContent = meta.sym + " ";
+  const sp = $("#thead .ttl > span"); if (sp) sp.innerHTML = `${esc(meta.name || "")} · <a class="link" href="#" data-copy="${TK.m}">${F.short(TK.m)}</a>`;
+}
+function bucket(sec){ const s = TF[TK.tf][2]; return Math.floor(sec / s) * s; }
+function tokenLiveTrade(d){
+  if (!TK) return;
+  const usd = S.solUsd || 140, mc = d.marketCapSol ? d.marketCapSol * usd : null;
+  const x = { t: Date.now(), side: d.txType, usd: (d.solAmount || 0) * usd, mc, who: d.traderPublicKey, sig: d.signature, fresh: true };
+  TK.trades.unshift(x); TK.trades = TK.trades.slice(0, 120);
+  if (mc){
+    TK.bubbles.unshift({ t: x.t, mc, side: x.side, sol: d.solAmount || 0 }); TK.bubbles = TK.bubbles.slice(0, 160);
+    const time = bucket(Math.floor(x.t / 1000)), last = TK.candles[TK.candles.length - 1];
+    if (last && last.time === time){ last.high = Math.max(last.high, mc); last.low = Math.min(last.low, mc); last.close = mc; TK.series.update(last); }
+    else if (!last || time > last.time){ const c = { time, open: last ? last.close : mc, high: Math.max(mc, last ? last.close : mc), low: Math.min(mc, last ? last.close : mc), close: mc }; TK.candles.push(c); TK.series.update(c); }
+    $("#tMc").textContent = F.usd(mc); $("#chartmsg").textContent = "";
+    if (d.vSolInBondingCurve && d.vTokensInBondingCurve){ const q = S.quotes[TK.m]; if (q && q.kind === "curve"){ q.vSol = d.vSolInBondingCurve; q.vTok = d.vTokensInBondingCurve; updateEstimate(); } }
+  }
+  renderTrades(); drawBubbles();
+}
+function renderTrades(){
+  const el = $("#trades"); if (!el || !TK) return;
+  el.innerHTML = TK.trades.length ? TK.trades.slice(0, 40).map(x => `<div class="tr ${x.fresh ? "fresh" : ""}"><span>${F.time(x.t)}</span><span class="${x.side === "buy" ? "up" : "dn"}">${x.side.toUpperCase()}</span>
+      <span><a class="link" href="#/tracker?add=${esc(x.who || "")}" title="Track this wallet">${F.short(x.who)}</a></span><span>${F.usd(x.usd)}</span><span>${x.mc ? "@ " + F.usd(x.mc) : ""}</span></div>`).join("")
+    : `<div class="empty">No trades yet.</div>`;
+  TK.trades.forEach(x => x.fresh = false);
+}
+function drawBubbles(){
+  const cv = $("#bub"); if (!cv || !CH || !TK) return;
+  const box = $("#chartbox"), dpr = devicePixelRatio || 1, W = box.clientWidth, H = box.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(dpr, dpr); g.clearRect(0, 0, W, H);
+  const ts = CH.timeScale(), pw = W - (CH.priceScale("right").width() || 0);
+  TK.bubbles.forEach(b => {
+    const x = ts.timeToCoordinate(bucket(Math.floor(b.t / 1000))), y = TK.series.priceToCoordinate(b.mc);
+    if (x == null || y == null || x > pw) return;
+    const r = Math.max(2.5, Math.min(16, 2.5 + Math.sqrt(Math.max(0, b.sol)) * 4.2));
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+    g.fillStyle = b.side === "buy" ? "rgba(46,212,122,.22)" : "rgba(255,79,94,.22)"; g.fill();
+    g.lineWidth = 1; g.strokeStyle = b.side === "buy" ? "rgba(46,212,122,.75)" : "rgba(255,79,94,.75)"; g.stroke();
+  });
+}
+function refreshTokenMarkers(){
+  if (!TK || !TK.series) return;
+  const b = bookData(), tr = b && b.tr ? b.tr.filter(t => t.m === TK.m) : [];
+  const ms = tr.map(t => ({ time: bucket(Math.floor(t.t / 1000)), position: t.s === "b" ? "belowBar" : "aboveBar", color: "#9C8CFF", shape: t.s === "b" ? "arrowUp" : "arrowDown", text: (t.s === "b" ? "B " : "S ") + F.sol(t.sol) }))
+    .filter(x => TK.candles.length && x.time >= TK.candles[0].time).sort((a, b) => a.time - b.time);
+  try { TK.series.setMarkers(ms); } catch (e){}
+}
+function tradePanel(){
+  if (!TK) return "";
+  const b = activeBook(), bd = bookData(b), pos = bd && bd.pos ? bd.pos.find(p => p.m === TK.m) : null;
+  const sw = `<div class="booksw">${["eval", "funded", "train"].filter(k => books().includes(k) || k === "eval").map(k => `<button data-book="${k}" class="${b === k ? "on" : ""} ${k === "funded" ? "f" : ""}">${bookName(k)}${k === "funded" ? " · real" : ""}</button>`).join("")}</div>`;
+  return `<div class="card">${sw}<div class="panel">
+    <div class="tabs2"><button class="b ${TK.side === "buy" ? "on" : ""}" data-side="buy">Buy</button><button class="s ${TK.side === "sell" ? "on" : ""}" data-side="sell">Sell</button></div>
+    <div class="amt"><input id="amt" inputmode="decimal" value="${TK.side === "buy" ? TK.amt : 100}"><span>${TK.side === "buy" ? "SOL" : "% of bag"}</span></div>
+    <div class="presets">${(TK.side === "buy" ? [0.1, 0.25, 0.5, 1, 2] : [10, 25, 50, 75, 100]).map(v => `<button data-p="${v}">${v}${TK.side === "sell" ? "%" : ""}</button>`).join("")}</div>
+    <div class="est" id="est"></div>
+    <div id="whyBox"></div>
+    <button class="btn big ${TK.side}" id="go">${TK.side === "buy" ? "Paper buy" : "Paper sell"} on ${bookName(b)}</button>
+    ${pos ? `<div class="kv" style="margin:0 -14px -14px;border-top:1px solid var(--ln)"><div class="row"><span>Your bag</span><b>${F.tok(pos.q)} · ${F.sol(pos.val)} SOL</b></div><div class="row"><span>Cost · P&amp;L</span><b>${F.sol(pos.c)} · <span class="${cls(pos.pnl)}">${F.pct(pos.pnl)}</span></b></div></div>` : ""}
+  </div></div>`;
+}
+function bindTradePanel(){
+  if (!TK || !$("#go")) return;
+  $("#amt").oninput = updateEstimate;
+  $("#go").onclick = async () => {
+    const v = +$("#amt").value;
+    if (!(v > 0)) return toast("Enter an amount.", "err");
+    $("#go").disabled = true;
+    if (TK.side === "buy"){ TK.amt = v; await trade("buy", TK.m, v); } else await trade("sell", TK.m, Math.min(100, v) / 100);
+    if ($("#go")) $("#go").disabled = false;
+  };
+  updateEstimate();
+}
+function updateEstimate(){
+  const el = $("#est"); if (!el || !TK) return;
+  const q = S.quotes[TK.m], v = +($("#amt") || {}).value || 0, bd = bookData(), why = $("#whyBox");
+  if (!q || q.missing){ el.innerHTML = `<div><span>Quote</span><b>loading…</b></div>`; return; }
+  if (TK.side === "buy"){
+    const f = estBuy(v, q);
+    el.innerHTML = `<div><span>You get about</span><b>${F.tok(f.qty)} ${esc(q.sym || "")}</b></div><div><span>Price impact</span><b class="${f.impact > 5 ? "dn" : ""}">${f.impact.toFixed(2)}%</b></div><div><span>Fee</span><b>${(v * R.fee / 100).toFixed(4)} SOL</b></div>`;
+    let msg = "";
+    if (q.lane === "low") msg = `This coin's curve is at ${q.prog.toFixed(1)}%. Only Final Stretch (${R.minCurve}%+) and Migrated coins count.`;
+    else if (bd){ const pos = (bd.pos || []).find(p => p.m === TK.m), room = bd.eq * R.maxPct / 100 - (pos ? pos.c : 0); if (v > room + 1e-9) msg = `Max ${R.maxPct}% of equity in one coin: ${Math.max(0, room).toFixed(2)} SOL left here.`; else if (v > bd.cash + 1e-9) msg = `You have ${F.sol(bd.cash)} SOL in cash.`; }
+    why.innerHTML = msg ? `<div class="why">${esc(msg)}</div>` : activeBook() === "funded" ? `<div class="why ok">Funded: the desk copies this with ${F.sol4(v * (S.me.funded.alloc / R.start))} real SOL.</div>` : "";
+  } else {
+    const pos = bd && (bd.pos || []).find(p => p.m === TK.m);
+    if (!pos){ el.innerHTML = `<div><span>Your bag</span><b>none</b></div>`; why.innerHTML = ""; return; }
+    const f = estSell(pos.q * Math.min(1, v / 100), q);
+    el.innerHTML = `<div><span>You get about</span><b>${F.sol4(f.sol)} SOL</b></div><div><span>Price impact</span><b>${f.impact.toFixed(2)}%</b></div><div><span>Closes the trade</span><b>${v >= 100 ? "yes · counts" : "no"}</b></div>`;
+    why.innerHTML = "";
+  }
+}
+
+/* ---------------- eval page ---------------- */
+function sparkSvg(pts, w = 600, h = 120){
+  if (!pts || pts.length < 2) return `<div class="empty" style="height:${h}px;display:grid;place-items:center">The equity curve draws as you trade.</div>`;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]).concat([FLOOR, TARGET]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1, y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const X = t => (t - x0) / ((x1 - x0) || 1) * w, Y = v => h - 8 - (v - y0) / ((y1 - y0) || 1) * (h - 16);
+  const d = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join(" ");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <line x1="0" x2="${w}" y1="${Y(TARGET)}" y2="${Y(TARGET)}" stroke="#2ED47A" stroke-dasharray="4 4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <line x1="0" x2="${w}" y1="${Y(FLOOR)}" y2="${Y(FLOOR)}" stroke="#FF4F5E" stroke-dasharray="4 4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <line x1="0" x2="${w}" y1="${Y(R.start)}" y2="${Y(R.start)}" stroke="#2C2C32" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path d="${d} L ${w} ${h} L 0 ${h} Z" fill="rgba(156,140,255,.08)"/><path d="${d}" fill="none" stroke="#9C8CFF" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function posTable(b, book){
+  if (!b.pos || !b.pos.length) return `<div class="empty"><b>No open positions.</b>Pick a coin from the <a class="link" href="#/">Pulse</a>.</div>`;
+  return `<table class="t"><thead><tr><th>Coin</th><th class="num">Cost</th><th class="num">Value</th><th class="num">P&amp;L</th><th class="num"></th></tr></thead><tbody>
+    ${b.pos.map(p => `<tr class="click" data-go="${p.m}"><td><span class="who">${avatar(p, "sm")}${esc(p.sym || F.short(p.m))}</span></td><td class="num">${F.sol(p.c)}</td><td class="num">${F.sol(p.val)}</td><td class="num ${cls(p.pnl)}">${F.pct(p.pnl)}</td>
+      <td class="num"><button class="qb" data-sell="${p.m}" data-book="${book}">Sell all</button></td></tr>`).join("")}</tbody></table>`;
+}
+function fillsTable(tr){
+  if (!tr || !tr.length) return `<div class="empty">No fills yet.</div>`;
+  return `<table class="t"><thead><tr><th>Time</th><th>Side</th><th>Coin</th><th class="num">SOL</th><th class="num hm">Impact</th><th class="num">P&amp;L</th></tr></thead><tbody>
+    ${tr.slice(0, 40).map(t => `<tr><td>${F.date(t.t)} ${F.time(t.t)}</td><td class="${t.s === "b" ? "up" : "dn"}">${t.s === "b" ? "BUY" : "SELL"}</td><td>${esc(t.sym || F.short(t.m))}</td><td class="num">${F.sol(t.sol)}</td><td class="num hm">${t.imp != null ? (+t.imp).toFixed(2) + "%" : "–"}</td><td class="num ${cls(t.pnl)}">${t.pnl != null ? (t.pnl >= 0 ? "+" : "") + F.sol(t.pnl) : ""}</td></tr>`).join("")}</tbody></table>`;
+}
+function evalView(){
+  if (!S.w) return `<div class="page"><h1>Your <em>eval</em></h1><p class="lead">Connect a wallet to start a free ${R.start} SOL paper eval. You sign one message, no transaction. Pass it and the desk trades your calls with real SOL.</p>
+    <div><button class="btn pri" data-act="connect">Connect wallet</button> <a class="btn sec" href="#/training">Try the training lane first</a></div></div>`;
+  const me = S.me || {}, cur = me.current, f = me.funded;
+  let html = `<div class="page">`;
+  if (f){
+    html += `<div style="display:flex;align-items:end;gap:14px;flex-wrap:wrap"><div><div class="kick"><i></i>Funded since ${F.date(f.since)}</div><h1 style="margin-top:8px">Funded <em>book</em></h1></div>
+      <div style="margin-left:auto;display:flex;gap:8px"><button class="btn sec" data-act="share" data-k="funded">Share card</button></div></div>
+      <div class="stats"><div><div class="l">Book equity</div><div class="v">${F.sol(f.eq)}</div></div><div><div class="l">Book P&amp;L</div><div class="v ${cls(f.pnl)}">${F.pct(f.pnl)}</div></div>
+      <div><div class="l">Real SOL in trades</div><div class="v">${F.sol4(f.real.open)}</div></div><div><div class="l">Real realized</div><div class="v ${cls(f.real.realized)}">${F.sol4(f.real.realized)}</div></div><div><div class="l">Paid to you</div><div class="v am">${F.sol4(f.real.paid)}</div></div></div>
+      <div class="grid2"><div class="card"><div class="hd"><h3>Positions · funded</h3><span class="st ${f.st === "live" ? "pass" : "closed"}">${f.st === "live" ? "REAL SOL" : "CLOSED"}</span></div>${posTable(f, "funded")}</div>
+      <div class="card"><div class="hd"><h3>What the desk did</h3><span class="st">${F.sol(f.alloc)} SOL ALLOCATION</span></div>${ordersTable(me.orders)}</div></div>
+      <div class="card"><div class="hd"><h3>Funded fills</h3></div>${fillsTable(f.tr)}</div>`;
+  }
+  html += `<div style="display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-top:${f ? 12 : 0}px"><div><div class="kick"><i></i>${cur ? "Started " + F.date(cur.at) : me.cool ? "Cooldown" : "Ready"}</div><h1 style="margin-top:8px">Your <em>eval</em></h1></div>
+    <div style="margin-left:auto;display:flex;gap:8px">${cur ? `<button class="btn sec" data-act="share" data-k="eval">Share card</button>` : me.cool ? `<button class="btn sec" disabled>Cooldown · ${coolLeft(me.cool)}</button>` : f && f.st === "live" ? "" : `<button class="btn pri" data-act="start">Start eval · free</button>`}</div></div>`;
+  if (cur){
+    html += `<div class="grid2"><div class="card"><div class="hd"><h3>Equity</h3><span class="st live">${cur.ready && cur.eq >= TARGET ? "PASSING" : "LIVE"}</span></div>
+        <div class="eq"><div class="v"><b>${F.sol(cur.eq)}</b><span>SOL</span></div><div class="pl"><span class="${cls(cur.pnl)}">${F.pct(cur.pnl)}</span> · cash ${F.sol(cur.cash)} · low ${F.sol(cur.lo)} · high ${F.sol(cur.hi)}</div></div>
+        <div style="padding:10px 14px">${sparkSvg(cur.eqs)}</div>${railHtml(cur.eq)}</div>
+      <div class="card"><div class="hd"><h3>Pass conditions</h3></div>${rulesHtml(cur)}
+        <div class="cta"><div class="fine">Pass = equity ≥ ${TARGET.toFixed(2)} SOL with ${R.minTrades} closed trades over ${R.minDays} days. Blown = equity ≤ ${FLOOR.toFixed(2)} SOL at any check.</div></div></div></div>
+      <div class="card"><div class="hd"><h3>Open positions</h3><span class="st">${cur.pos.length} OPEN</span></div>${posTable(cur, "eval")}</div>
+      <div class="card"><div class="hd"><h3>Fills</h3><span class="st">${cur.n} FILLS</span></div>${fillsTable(cur.tr)}</div>`;
+  } else if (me.last){
+    const l = me.last;
+    html += `<div class="card"><div class="hd"><h3>Last eval</h3><span class="st ${l.st}">${l.st.toUpperCase()}</span></div><div class="eq"><div class="v"><b>${F.sol(l.eq)}</b><span>SOL</span></div><div class="pl">${esc(l.why || "")}</div></div><div style="padding:10px 14px">${sparkSvg(l.eqs)}</div></div>`;
+  } else if (!f) html += `<div class="card"><div class="empty"><b>No eval yet.</b>${R.start} paper SOL, live pump.fun prices, ${R.fee}% fee per fill. Pass at ${TARGET} SOL, blown at ${FLOOR} SOL.</div></div>`;
+  if (me.history && me.history.length) html += `<div class="card"><div class="hd"><h3>Past evals</h3></div><table class="t"><thead><tr><th>Started</th><th>Result</th><th class="num">Equity</th><th class="num">Trades</th><th class="hm">Why</th></tr></thead><tbody>
+    ${me.history.map(h => `<tr><td>${F.date(h.at)}</td><td><span class="tag ${h.st === "pass" ? "mig" : "low"}">${h.st}</span></td><td class="num">${F.sol(h.eq)}</td><td class="num">${h.closed}</td><td class="hm">${esc(h.why || "")}</td></tr>`).join("")}</tbody></table></div>`;
+  return html + `</div>`;
+}
+function ordersTable(list, emptyMsg){
+  if (!list || !list.length) return `<div class="empty"><b>No real trades yet.</b>${emptyMsg || "Every fill on your funded book shows up here with its transaction."}</div>`;
+  const st = o => o.st === "done" ? `<span class="tag mig">done</span>` : o.st === "new" || o.st === "taken" ? `<span class="tag fs">${o.st === "new" ? "queued" : "trading"}</span>` : `<span class="tag low" title="${esc(o.err || "")}">${o.st}</span>`;
+  return `<table class="t"><thead><tr><th>Time</th><th>Side</th><th>Coin</th><th class="num">Real SOL</th><th>Status</th><th class="hm">Tx</th></tr></thead><tbody>
+    ${list.slice(0, 30).map(o => `<tr><td>${F.time(o.at)}</td><td class="${o.side === "buy" ? "up" : "dn"}">${o.side.toUpperCase()}</td><td>${esc(o.sym || F.short(o.m))}</td><td class="num">${o.side === "buy" ? F.sol4(o.solIn ?? o.sol) : o.solOut != null ? F.sol4(o.solOut) : Math.round((o.frac || 0) * 100) + "%"}</td><td>${st(o)}</td>
+      <td class="hm">${o.sig ? `<a class="link" target="_blank" rel="noopener" href="${solscan(o.sig)}">${o.sig.slice(0, 8)}…</a>` : esc(o.err || "")}</td></tr>`).join("")}</tbody></table>`;
+}
+
+/* ---------------- training page ---------------- */
+function trainingView(){
+  const t = trainView();
+  Object.keys((S.train || {}).pos || {}).forEach(m => { if (!S.quotes[m] || Date.now() - S.quotes[m].at > 8000) quote(m).then(() => { if (S.route.name === "training") renderRoute(true); }).catch(() => {}); });
+  return `<div class="page"><div style="display:flex;align-items:end;gap:14px;flex-wrap:wrap"><div><div class="kick"><i></i>Practice · never counts</div><h1 style="margin-top:8px">Training <em>lane</em></h1></div>
+      <div style="margin-left:auto;display:flex;gap:8px"><button class="btn sec" data-act="trainReset">Reset to ${R.start} SOL</button><a class="btn pri" href="#/">Pick a coin</a></div></div>
+    <p class="lead">Same ${R.start} paper SOL, same rules and the same fill math as the eval, kept only in this browser. Switch the book to <b>Training</b> on the Pulse or a coin page and practise before you start the real eval.</p>
+    <div class="stats"><div><div class="l">Equity</div><div class="v">${F.sol(t.eq)}</div></div><div><div class="l">P&amp;L</div><div class="v ${cls(t.pnl)}">${F.pct(t.pnl)}</div></div><div><div class="l">Cash</div><div class="v">${F.sol(t.cash)}</div></div><div><div class="l">Closed trades</div><div class="v">${t.closed} / ${R.minTrades}</div></div><div><div class="l">Days</div><div class="v">${t.days} / ${R.minDays}</div></div></div>
+    <div class="card"><div class="hd"><h3>Training positions</h3></div>${posTable(t, "train")}</div>
+    <div class="card"><div class="hd"><h3>Training fills</h3></div>${fillsTable(t.tr)}</div></div>`;
+}
+
+/* ---------------- tracker ---------------- */
+const TRK = { bal: {}, feed: [] };
+function trackerView(){
+  const d = S.desk && S.desk.desk && S.desk.desk.wallet;
+  return `<div class="page"><div><div class="kick"><i></i>Live on-chain</div><h1 style="margin-top:8px">Wallet <em>tracker</em></h1></div>
+    <p class="lead">Track any wallet and see its pump.fun buys and sells the second they land. Saved in this browser.</p>
+    <div class="input"><input id="trkIn" placeholder="Paste a Solana wallet address"><button class="btn pri" data-act="trkAdd">Track</button>${d && !S.tracked.includes(d) ? `<button class="btn sec" data-act="trkDesk">Track the desk wallet</button>` : ""}</div>
+    <div class="grid2"><div class="card"><div class="hd"><h3>Live trades</h3><span class="st">${S.wsOk ? "STREAMING" : "RECONNECTING"}</span></div><div class="trades" id="trkFeed">${trkFeedHtml()}</div></div>
+      <div class="card"><div class="hd"><h3>Tracked wallets</h3><span class="st">${S.tracked.length}</span></div>
+      ${S.tracked.length ? `<table class="t"><tbody>${S.tracked.map(w => `<tr><td><span class="who">${ident(w)}<a class="link" target="_blank" rel="noopener" href="${solscan(w, "account")}">${F.short(w)}</a>${w === d ? ` <span class="tag fs">desk</span>` : ""}</span></td><td class="num">${TRK.bal[w] != null ? F.sol(TRK.bal[w]) + " SOL" : "…"}</td><td class="num"><button class="qb" data-trk-del="${w}">Remove</button></td></tr>`).join("")}</tbody></table>`
+        : `<div class="empty"><b>No wallets yet.</b>Paste one above, or tap a wallet in any coin's trade list.</div>`}</div></div></div>`;
+}
+function trkFeedHtml(){
+  return TRK.feed.length ? TRK.feed.slice(0, 60).map(x => `<div class="tr ${x.fresh ? "fresh" : ""}"><span>${F.time(x.t)}</span><span class="${x.side === "buy" ? "up" : "dn"}">${x.side.toUpperCase()}</span><span><span class="who">${ident(x.w)}${F.short(x.w)}</span></span><span><a class="link" href="#/t/${x.m}">${esc((S.meta[x.m] || {}).sym || F.short(x.m))}</a></span><span>${F.sol(x.sol)} SOL</span></div>`).join("")
+    : `<div class="empty">${S.tracked.length ? "Waiting for the next trade from your wallets…" : "Trades from tracked wallets stream in here."}</div>`;
+}
+function trackerTrade(d){
+  TRK.feed.unshift({ t: Date.now(), side: d.txType, w: d.traderPublicKey, m: d.mint, sol: d.solAmount || 0, fresh: true }); TRK.feed = TRK.feed.slice(0, 120);
+  if (S.route.name === "tracker"){ $("#trkFeed").innerHTML = trkFeedHtml(); TRK.feed.forEach(x => x.fresh = false); }
+  else toast(`${F.short(d.traderPublicKey)} ${d.txType === "buy" ? "bought" : "sold"} ${(S.meta[d.mint] || {}).sym || F.short(d.mint)}`, "", `${F.sol(d.solAmount || 0)} SOL · tracker`);
+}
+function trkAdd(w){
+  w = String(w || "").trim(); if (!isAddr(w)) return toast("That is not a Solana wallet address.", "err");
+  if (!S.tracked.includes(w)) S.tracked.unshift(w); S.tracked = S.tracked.slice(0, 30); LS.set("tracked", S.tracked); wsAccounts(S.tracked);
+  trkBalances(); renderRoute(true);
+}
+async function trkBalances(){ for (const w of S.tracked){ try { TRK.bal[w] = (await api("/api/quote?w=" + w)).sol; } catch (e){} } if (S.route.name === "tracker") renderRoute(true); }
+
+/* ---------------- leaderboard ---------------- */
+function boardView(){
+  const d = S.desk, st = d ? d.stats : { started: 0, passed: 0, blown: 0, live: 0, funded: 0 };
+  const rows = d ? d.board : [];
+  return `<div class="page"><div><div class="kick"><i></i>Every eval on the desk · live</div><h1 style="margin-top:8px">The <em>leaderboard</em></h1></div>
+    <div class="stats"><div><div class="l">Evals started</div><div class="v">${st.started}</div></div><div><div class="l">Live now</div><div class="v">${st.live}</div></div><div><div class="l">Passed</div><div class="v up">${st.passed}</div></div><div><div class="l">Blown</div><div class="v dn">${st.blown}</div></div><div><div class="l">Funded</div><div class="v am">${st.funded}</div></div></div>
+    <div class="card"><div class="hd"><h3>Live evals</h3><span class="st">RANKED BY P&amp;L</span></div>
+      ${rows.length ? `<table class="t"><thead><tr><th>#</th><th>Trader</th><th class="num">Equity</th><th class="num">P&amp;L</th><th class="num">Closed</th><th class="num hm">Days</th><th class="num hm">Open</th><th class="hm">Started</th></tr></thead><tbody>
+        ${rows.map((r, i) => `<tr${r.w === S.w ? ` style="background:var(--amd)"` : ""}><td class="mono">${i + 1}</td><td><span class="who">${ident(r.w)}${F.short(r.w)}${r.w === S.w ? ` <span class="tag fs">you</span>` : ""}</span></td><td class="num">${F.sol(r.eq)}</td><td class="num ${cls(r.pnl)}">${F.pct(r.pnl)}</td><td class="num">${r.closed}/${R.minTrades}</td><td class="num hm">${r.days}/${R.minDays}</td><td class="num hm">${r.open}</td><td class="hm">${F.ago(r.at)} ago</td></tr>`).join("")}</tbody></table>`
+        : `<div class="empty"><b>No live evals yet.</b>The board fills with real traders as they start. Nobody here is made up.</div>`}</div>
+    <div class="card"><div class="hd"><h3>Verdicts</h3><span class="st">PASS · BLOWN</span></div>
+      ${d && d.verdicts.length ? `<table class="t"><thead><tr><th>When</th><th>Trader</th><th>Result</th><th class="num">Equity</th><th class="hm">Why</th></tr></thead><tbody>
+        ${d.verdicts.map(v => `<tr><td>${F.ago(v.done)} ago</td><td><span class="who">${ident(v.w)}${F.short(v.w)}</span></td><td><span class="tag ${v.st === "pass" ? "mig" : "low"}">${v.st}</span></td><td class="num">${F.sol(v.eq)}</td><td class="hm">${esc(v.why || "")}</td></tr>`).join("")}</tbody></table>`
+        : `<div class="empty">No verdicts yet.</div>`}</div></div>`;
+}
+
+/* ---------------- funded wall + the desk ---------------- */
+function fundedView(){
+  const d = S.desk, w = (d && d.desk.wallet) || CONFIG.deskWallet, wall = d ? d.wall : [];
+  const wk = d && d.worker;
+  return `<div class="page"><div><div class="kick"><i></i>Public · every trade on Solscan</div><h1 style="margin-top:8px">The funded <em>wall</em></h1></div>
+    <p class="lead">Traders who passed. The desk wallet copies each of their trades with real SOL at ${F.sol(d ? d.ctl.alloc : R.alloc)} SOL per trader, and pays them ${R.split}% of new realized profit every Monday from the same public wallet.</p>
+    ${wall.length ? `<div class="grid3">${wall.map(f => `<div class="card"><div class="hd"><span class="who">${ident(f.w)}${F.short(f.w)}</span><span class="st ${f.st === "live" ? "pass" : "closed"}">${f.st === "live" ? "FUNDED" : "CLOSED"}</span></div>
+        <div class="kv"><div class="row"><span>Since</span><b>${F.date(f.since)}</b></div><div class="row"><span>Book P&amp;L</span><b class="${cls(f.pnl)}">${F.pct(f.pnl)}</b></div>
+        <div class="row"><span>Real realized</span><b class="${cls(f.real.realized)}">${F.sol4(f.real.realized)} SOL</b></div><div class="row"><span>Paid out</span><b class="am">${F.sol4(f.real.paid)} SOL</b></div></div></div>`).join("")}</div>`
+      : `<div class="card"><div class="empty"><b>The funded wall is empty.</b>First trader to pass the eval gets the first seat. No placeholders, no made-up traders.</div></div>`}
+    <div class="grid2"><div class="card"><div class="hd"><h3>Desk copy log</h3><span class="st">${d ? d.stats.copied : 0} COPIED</span></div>${ordersTable(d ? d.log : [], "Every trade the desk copies for a funded trader shows up here with its Solscan link.")}</div>
+      <div class="card"><div class="hd"><h3>The desk</h3><span class="st ${d && d.ctl.brake ? "blown" : ""}">${d && d.ctl.brake ? "BRAKE ON" : "RUNNING"}</span></div><div class="kv">
+        <div class="row"><span>Desk wallet</span><b>${w ? `<a class="link" target="_blank" rel="noopener" href="${solscan(w, "account")}">${F.short(w)}</a>` : "live at launch"}</b></div>
+        <div class="row"><span>Balance</span><b>${d && d.desk.sol != null ? F.sol(d.desk.sol) + " SOL" : "–"}</b></div>
+        <div class="row"><span>Real SOL in trades</span><b>${d ? F.sol4(d.exposure) : "0"} / ${d ? F.sol(d.ctl.maxExposure) : "–"} cap</b></div>
+        <div class="row"><span>Worker</span><b>${wk ? (wk.offline ? `<span class="dn">offline · ${F.ago(wk.at)}</span>` : `<span class="up">online</span>`) : "starts at launch"}</b></div>
+        <div class="row"><span>Next payout</span><b>${d ? F.date(d.nextSettle) + " 00:05 UTC" : "Monday"}</b></div>
+        <div class="row"><span>Split · buyback</span><b class="am">${R.split}/${100 - R.split} · part of the 20% buys $DESK</b></div></div>
+        <div class="hd" style="border-top:1px solid var(--ln)"><h3>Payouts</h3></div>
+        ${d && d.pay.length ? `<table class="t"><tbody>${d.pay.map(p => `<tr><td>${F.date(p.at)}</td><td><span class="who">${ident(p.w)}${F.short(p.w)}</span></td><td class="num am">${F.sol4(p.amount)} SOL</td><td class="num">${p.sig ? `<a class="link" target="_blank" rel="noopener" href="${solscan(p.sig)}">tx</a>` : ""}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">No payouts yet.</div>`}
+        <div class="hd" style="border-top:1px solid var(--ln)"><h3>Buybacks · creator fees</h3></div>
+        ${d && (d.bb.length || d.fees.length) ? `<table class="t"><tbody>${[...d.bb.map(b => ({ ...b, k: "BUYBACK" })), ...d.fees.map(f => ({ ...f, k: "FEES IN" }))].sort((a, b) => b.at - a.at).slice(0, 12).map(b => `<tr><td>${F.date(b.at)}</td><td><span class="tag ${b.k === "BUYBACK" ? "fs" : "mig"}">${b.k}</span></td><td class="num">${F.sol4(b.sol)} SOL</td><td class="num">${b.sig ? `<a class="link" target="_blank" rel="noopener" href="${solscan(b.sig)}">tx</a>` : ""}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">Nothing yet.</div>`}
+      </div></div></div>`;
+}
+
+/* ---------------- share card (1200×630) ---------------- */
+async function shareCard(kind){
+  await document.fonts.ready;
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 630; const g = c.getContext("2d");
+  const me = S.me || {}, b = kind === "funded" ? me.funded : me.current; if (!b) return;
+  g.fillStyle = "#09090A"; g.fillRect(0, 0, 1200, 630);
+  const grd = g.createRadialGradient(0, 0, 0, 0, 0, 900); grd.addColorStop(0, "rgba(156,140,255,.16)"); grd.addColorStop(1, "rgba(156,140,255,0)"); g.fillStyle = grd; g.fillRect(0, 0, 1200, 630);
+  g.fillStyle = "#9C8CFF"; roundRect(g, 64, 60, 44, 44, 9); g.fill();
+  g.fillStyle = "#0B0719"; g.fillRect(70, 75, 32, 6); g.fillRect(74, 81, 5, 15); g.fillRect(93, 81, 5, 15);
+  g.fillStyle = "#EEECE6"; g.font = "700 30px Cond"; g.letterSpacing = "6px"; g.fillText("DESK", 124, 94); g.letterSpacing = "0px";
+  g.fillStyle = "#77756F"; g.font = "500 16px Mono"; g.fillText(kind === "funded" ? "FUNDED TRADER · REAL SOL" : "EVAL IN PROGRESS · PAPER", 64, 168);
+  g.fillStyle = "#EEECE6"; g.font = "400 84px Serif";
+  const big = kind === "funded" ? "Funded." : (b.eq >= R.start ? "On track." : "Still alive.");
+  g.fillText(big, 64, 262);
+  g.fillStyle = "#EEECE6"; g.font = "500 64px Mono"; g.fillText(F.sol(b.eq) + " SOL", 64, 360);
+  g.fillStyle = b.pnl >= 0 ? "#2ED47A" : "#FF4F5E"; g.font = "500 28px Mono"; g.fillText(F.pct(b.pnl), 64, 404);
+  const pos = Math.max(0, Math.min(1, (b.eq - FLOOR) / (TARGET - FLOOR)));
+  g.fillStyle = "#1B1B1F"; roundRect(g, 64, 450, 1072, 14, 7); g.fill();
+  g.fillStyle = "#FF4F5E"; g.fillRect(64, 442, 3, 30); g.fillStyle = "#2ED47A"; g.fillRect(1133, 442, 3, 30);
+  g.fillStyle = "#EEECE6"; roundRect(g, 64 + pos * 1072 - 9, 438, 18, 38, 5); g.fill();
+  g.font = "500 18px Mono"; g.fillStyle = "#FF4F5E"; g.fillText("BLOWN " + FLOOR.toFixed(2), 64, 510);
+  g.fillStyle = "#2ED47A"; const tt = "TARGET " + TARGET.toFixed(2); g.fillText(tt, 1136 - g.measureText(tt).width, 510);
+  g.fillStyle = "#77756F"; g.font = "500 18px Mono";
+  g.fillText(kind === "funded" ? `Copied by the desk wallet · ${F.sol4(b.real.paid)} SOL paid out` : `${b.closed}/${R.minTrades} closed trades · ${b.days}/${R.minDays} days · ${b.n} fills`, 64, 570);
+  g.fillStyle = "#9C8CFF"; const site = (CONFIG.site || location.host).replace(/^https?:\/\//, ""); g.fillText(site, 1136 - g.measureText(site).width, 570);
+  const url = c.toDataURL("image/png");
+  const text = kind === "funded" ? `Funded on DESK. The desk wallet copies my trades with real SOL.` : `Eval on DESK: ${F.sol(b.eq)} SOL (${F.pct(b.pnl)}). Proving it on paper.`;
+  const site2 = CONFIG.site || location.origin;
+  modal(`<h3>Your card</h3><img src="${url}" alt="share card"><div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn pri" download="desk-${kind}.png" href="${url}">Download PNG</a>
+    <a class="btn sec" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(text + "\n\n" + site2)}">Post on X</a><button class="btn ghost" data-close>Close</button></div>`);
+}
+function roundRect(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+/* ---------------- router ---------------- */
+function parseRoute(){
+  const h = location.hash.replace(/^#\/?/, ""); const [path, qs] = h.split("?");
+  const p = path.split("/");
+  if (p[0] === "t" && isAddr(p[1])) return { name: "token", mint: p[1] };
+  const name = ["eval", "tracker", "training", "board", "funded"].includes(p[0]) ? p[0] : "pulse";
+  return { name, q: new URLSearchParams(qs || "") };
+}
+function renderRoute(soft){
+  const r = S.route, v = $("#view"), app = $("#app");
+  app.classList.toggle("full", !["pulse", "token"].includes(r.name)); app.classList.toggle("tok", r.name === "token");
+  if (r.name === "pulse"){ if (!soft || !$("#fs")) { v.innerHTML = pulseView(); } renderPulseLanes(); }
+  else if (r.name === "token"){
+    if (!soft || !$("#chartbox")){ v.innerHTML = tokenView(r.mint); openToken(r.mint); }
+    else { refreshTokenMarkers(); }
+  }
+  else if (r.name === "eval") v.innerHTML = evalView();
+  else if (r.name === "training") v.innerHTML = trainingView();
+  else if (r.name === "tracker"){ v.innerHTML = trackerView(); TRK.feed.forEach(x => x.fresh = false); }
+  else if (r.name === "board") v.innerHTML = boardView();
+  else if (r.name === "funded") v.innerHTML = fundedView();
+  $$("#nav a, #mbar a").forEach(a => a.classList.toggle("on", a.dataset.r === r.name || (r.name === "token" && a.dataset.r === "pulse") || (r.name === "training" && a.dataset.r === "eval" && a.closest("#mbar"))));
+  renderSide();
+}
+function render(){ renderTop(); renderRoute(); }
+function go(){
+  const prev = S.route.name;
+  S.route = parseRoute();
+  if (S.route.name !== "token"){ wsToken(null); if (CH){ CH.remove(); CH = null; } TK = null; }
+  if (S.route.name === "tracker" && S.route.q && S.route.q.get("add")){ const w = S.route.q.get("add"); history.replaceState(null, "", "#/tracker"); S.route = { name: "tracker" }; trkAdd(w); }
+  renderRoute(); if (prev !== S.route.name) scrollTo(0, 0);
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act],[data-go],[data-qb],[data-size],[data-book],[data-lane],[data-sell],[data-side],[data-p],[data-tf],[data-copy],[data-trk-del],[data-go-r]");
+  if (!t) return;
+  if (t.dataset.qb){ e.stopPropagation(); trade("buy", t.dataset.qb, S.size); return; }
+  if (t.dataset.sell){ e.stopPropagation(); const bk = S.book; S.book = t.dataset.book; trade("sell", t.dataset.sell, 1).finally(() => { S.book = bk; }); return; }
+  if (t.dataset.size){ S.size = +t.dataset.size; LS.set("size", S.size); $$("#sizeSeg button").forEach(b => b.classList.toggle("on", +b.dataset.size === S.size)); renderPulseLanes(); return; }
+  if (t.dataset.book){
+    const k = t.dataset.book;
+    if (k === "eval" && !books().includes("eval")){ if (!S.w) connect(); else location.hash = "#/eval"; return; }
+    S.book = k; LS.set("book", k);
+    if (S.route.name === "pulse"){ const seg = t.closest(".seg"); if (seg) seg.outerHTML = bookSeg(); renderPulseLanes(); }
+    renderSide(); refreshTokenMarkers(); return;
+  }
+  if (t.dataset.lane){ S.lane = t.dataset.lane; $$(".mtabs button[data-lane]").forEach(b => b.classList.toggle("on", b.dataset.lane === S.lane)); $$(".cols .col").forEach((c, i) => c.classList.toggle("hidem", (i === 0) !== (S.lane === "fs"))); return; }
+  if (t.dataset.goR){ location.hash = "#/" + t.dataset.goR; return; }
+  if (t.dataset.side){ TK.side = t.dataset.side; renderSide(); return; }
+  if (t.dataset.p){ $("#amt").value = t.dataset.p; updateEstimate(); return; }
+  if (t.dataset.tf){ TK.tf = t.dataset.tf; $$("#tfSeg button").forEach(b => b.classList.toggle("on", b.dataset.tf === TK.tf)); TK.candles = []; loadCandles(); return; }
+  if (t.dataset.copy){ e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(t.dataset.copy); toast("Address copied", "ok"); return; }
+  if (t.dataset.trkDel){ S.tracked = S.tracked.filter(w => w !== t.dataset.trkDel); LS.set("tracked", S.tracked); wsAccounts(S.tracked); renderRoute(true); return; }
+  if (t.dataset.go !== undefined){ if (t.dataset.go) location.hash = "#/t/" + t.dataset.go; return; }
+  const a = t.dataset.act;
+  if (a === "connect") connect();
+  else if (a === "wmenu") modal(`<h3>${F.short(S.w)}</h3><div class="kv card"><div class="row"><span>Wallet</span><b>${F.short(S.w)}</b></div></div><div style="display:flex;gap:8px"><a class="btn sec" href="#/eval" data-close>Your eval</a><button class="btn ghost" data-close id="dc">Disconnect</button></div>`).querySelector("#dc").onclick = disconnect;
+  else if (a === "start") startEval();
+  else if (a === "share") shareCard(t.dataset.k);
+  else if (a === "trainReset"){ S.train = trainFresh(); LS.set("train", S.train); renderRoute(true); renderSide(); toast("Training lane reset to " + R.start + " SOL", "ok"); }
+  else if (a === "trkAdd") trkAdd($("#trkIn").value);
+  else if (a === "trkDesk") trkAdd(S.desk.desk.wallet);
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "trkIn") trkAdd(e.target.value); });
+async function startEval(){
+  if (!S.token) return connect();
+  try { const r = await post("/api/start", { token: S.token }); S.me = Object.assign(S.me || {}, { current: r.current }); S.book = "eval"; LS.set("book", "eval"); toast("Eval started: " + R.start + " paper SOL", "ok", "Pick a coin from the Final Stretch or Migrated lane."); await loadMe(); renderRoute(true); }
+  catch (e){ if (e.status === 401){ disconnect(); return toast("Connect your wallet again.", "err"); } toast(e.message, "err"); }
+}
+
+/* ---------------- boot ---------------- */
+window.addEventListener("hashchange", go);
+go(); renderTop(); renderTape();
+loadPulse(); loadDesk(); loadMe(); wsConnect();
+if (S.tracked.length){ wsAccounts(S.tracked); trkBalances(); }
+setInterval(loadPulse, 5000);
+setInterval(loadDesk, 15000);
+setInterval(() => { if (S.w) loadMe(); }, 7000);
+setInterval(() => { if (S.route.name === "token"){ tokenQuote(); } }, 4000);
+setInterval(() => { if (S.route.name === "token" && TK){ const keep = TK.trades.length; loadCandles(); } }, 30000);
+</script>
+</body>
+</html>

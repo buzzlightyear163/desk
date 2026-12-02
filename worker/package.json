@@ -1,0 +1,10 @@
+{
+  "name": "desk-worker",
+  "private": true,
+  "version": "1.0.0",
+  "description": "DESK worker: copies funded traders with real SOL from the desk wallet, pays out weekly.",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "@solana/web3.js": "1.98.4" },
+  "engines": { "node": ">=20" }
+}
