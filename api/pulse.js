@@ -4,7 +4,7 @@
 const L = require("./_lib");
 const GEMS = "https://datapi.jup.ag/v1/pools/gems";
 const num = v => (v === null || v === undefined || v === "" || isNaN(+v)) ? null : +v;
-let CACHE = null, AT = 0, BUSY = null;
+let CACHE = null, AT = 0, BUSY = null, RAW = [];
 
 function norm(pool){
   const b = pool.baseAsset || {}, a = b.audit || {}, s5 = b.stats5m || {}, s1 = b.stats1h || {};
@@ -20,7 +20,7 @@ function norm(pool){
   return c;
 }
 async function refresh(){
-  const body = { aboutToGraduate: { timeframe: "24h", launchpads: ["pump.fun"], minBondingCurve: L.RULES.minCurve },
+  const body = { aboutToGraduate: { timeframe: "24h", launchpads: ["pump.fun"], minBondingCurve: L.RULES.minCurve, maxBondingCurve: 99.5 },
                  graduated: { timeframe: "24h", launchpads: ["pump.fun"] } };
   const [j, usd] = await Promise.all([
     L.getJSON(GEMS, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(body) }, 9000),
@@ -34,6 +34,7 @@ async function refresh(){
   const mig = ((j.graduated || {}).pools || []).map(norm)
     .filter(c => c.m && (c.liq || 0) >= 3000 && (c.holders || 0) >= 30 && (c.mcap || 0) >= 5000)
     .sort((a, b) => (b.grad || 0) - (a.grad || 0)).slice(0, 40);
+  RAW = ((j.aboutToGraduate || {}).pools || []).map(norm).map(c => [c.sym, c.p, c.holders, c.mcap, c.v5, c.b5, c.s5]);
   CACHE = { t: L.now(), source: "jupiter", solUsd: usd, fs, mig }; AT = L.now();
   return CACHE;
 }
@@ -42,6 +43,7 @@ module.exports = L.handle(async (req, res) => {
     BUSY = BUSY || refresh().finally(() => { BUSY = null; });
     try { await BUSY; } catch (e){ if (!CACHE) throw new L.HttpError(502, "The coin feed is reconnecting."); }
   }
+  if (req.query && req.query.debug === "1"){ res.setHeader("cache-control", "no-store"); return { raw: RAW }; }
   res.setHeader("cache-control", "public, s-maxage=4, stale-while-revalidate=20");
   res.setHeader("access-control-allow-origin", "*");
   return CACHE;
