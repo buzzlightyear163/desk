@@ -699,28 +699,46 @@ function bookSeg(){
   const b = books(), a = activeBook();
   return `<div class="seg">${["eval", "funded", "train"].map(k => `<button data-book="${k}" class="${a === k ? "on" : ""}" ${b.includes(k) || k === "eval" ? "" : "disabled"}>${bookName(k)}</button>`).join("")}</div>`;
 }
-let lastRows = new Set();
+let laneSeen = { fs: false, mig: false };
+// Rows are keyed by mint and updated in place, so coin images never reload when the lane refreshes.
+function laneParts(c, mig){
+  const right = mig
+    ? `<div class="mc">${F.usd(c.mcap)}</div><div class="pc ${cls(c.ch1)}">${c.ch1 != null ? F.pct(c.ch1) + " 1h" : "–"}</div>`
+    : `<div class="mc">${F.usd(c.mcap)}</div><div class="bar"><i style="width:${Math.min(100, c.p)}%"></i></div><div class="pc">curve ${c.p.toFixed(0)}%</div>`;
+  const meta = mig ? `<span>${c.grad ? "migrated " + F.ago(c.grad) : "migrated"}</span><span>${c.holders != null ? c.holders + " holders" : ""}</span><span>liq <span class="g">${F.usd(c.liq)}</span></span>`
+                   : `<span>${F.ago(c.created)}</span><span>${c.holders != null ? c.holders + " holders" : ""}</span><span>5m <span class="g">${F.usd(c.v5)}</span></span>`;
+  return { cn: `<div class="a"><span class="tk">${esc(c.sym)}</span><span class="nm">${esc(c.name)}</span></div><div class="b">${meta}</div>`, stat: right };
+}
+function renderLane(el, list, mig, key){
+  if (!list.length){ el.innerHTML = mig ? `<div class="empty"><b>No migrations in the last 24 hours.</b></div>` : `<div class="empty"><b>Nothing in the Final Stretch right now.</b>Coins show up here the moment their curve passes ${R.minCurve}%.</div>`; return; }
+  [...el.children].forEach(ch => { if (!ch.dataset.k) ch.remove(); });
+  const have = new Map([...el.children].map(ch => [ch.dataset.k, ch])), keep = new Set();
+  list.forEach(c => {
+    keep.add(c.m);
+    const parts = laneParts(c, mig);
+    let row = have.get(c.m);
+    if (!row){
+      row = document.createElement("div"); row.className = "coin" + (laneSeen[key] ? " fresh" : ""); row.dataset.k = c.m; row.dataset.go = c.m;
+      row.innerHTML = `${avatar(c)}<div class="cn">${parts.cn}</div><div class="stat">${parts.stat}</div><button class="qb" data-qb="${c.m}">${bolt}<span>${S.size}</span></button>`;
+    } else {
+      const cn = row.querySelector(".cn"), st = row.querySelector(".stat");
+      if (cn.innerHTML !== parts.cn) cn.innerHTML = parts.cn;
+      if (st.innerHTML !== parts.stat) st.innerHTML = parts.stat;
+      row.querySelector(".qb span").textContent = S.size;
+    }
+    row.querySelector(".qb").title = `Paper buy ${S.size} SOL on your ${bookName(activeBook())} book`;
+    el.appendChild(row);
+  });
+  have.forEach((row, k) => { if (!keep.has(k)) row.remove(); });
+  laneSeen[key] = true;
+}
 function renderPulseLanes(){
   if (!$("#fs")) return;
   const p = S.pulse;
   if (!p){ if (S.feed === "off"){ $("#fs").innerHTML = $("#mg").innerHTML = `<div class="empty"><b>The coin feed is reconnecting.</b>Prices and lanes come back on their own.</div>`; } return; }
-  const fresh = new Set();
-  const row = (c, mig) => {
-    const k = (mig ? "m" : "f") + c.m; fresh.add(k);
-    const isNew = lastRows.size && !lastRows.has(k);
-    const right = mig
-      ? `<div class="stat"><div class="mc">${F.usd(c.mcap)}</div><div class="pc ${cls(c.ch1)}">${c.ch1 != null ? F.pct(c.ch1) + " 1h" : "–"}</div></div>`
-      : `<div class="stat"><div class="mc">${F.usd(c.mcap)}</div><div class="bar"><i style="width:${Math.min(100, c.p)}%"></i></div><div class="pc">curve ${c.p.toFixed(0)}%</div></div>`;
-    const meta = mig ? `<span>${c.grad ? "migrated " + F.ago(c.grad) : "migrated"}</span><span>${c.holders != null ? c.holders + " holders" : ""}</span><span>liq <span class="g">${F.usd(c.liq)}</span></span>`
-                     : `<span>${F.ago(c.created)}</span><span>${c.holders != null ? c.holders + " holders" : ""}</span><span>5m <span class="g">${F.usd(c.v5)}</span></span>`;
-    return `<div class="coin ${isNew ? "fresh" : ""}" data-go="${c.m}">${avatar(c)}
-      <div class="cn"><div class="a"><span class="tk">${esc(c.sym)}</span><span class="nm">${esc(c.name)}</span></div><div class="b">${meta}</div></div>
-      ${right}<button class="qb" data-qb="${c.m}" title="Paper buy ${S.size} SOL on your ${bookName(activeBook())} book">${bolt}${S.size}</button></div>`;
-  };
-  $("#fs").innerHTML = p.fs.length ? p.fs.map(c => row(c, false)).join("") : `<div class="empty"><b>Nothing in the Final Stretch right now.</b>Coins show up here the moment their curve passes ${R.minCurve}%.</div>`;
-  $("#mg").innerHTML = p.mig.length ? p.mig.map(c => row(c, true)).join("") : `<div class="empty"><b>No migrations in the last 24 hours.</b></div>`;
+  renderLane($("#fs"), p.fs, false, "fs");
+  renderLane($("#mg"), p.mig, true, "mig");
   $("#fsn").textContent = p.fs.length; $("#mgn").textContent = p.mig.length;
-  lastRows = fresh;
 }
 
 /* ---------------- quotes + the client-side copy of the fill math (estimates, training lane) ---------------- */
@@ -1159,7 +1177,7 @@ function parseRoute(){
 function renderRoute(soft){
   const r = S.route, v = $("#view"), app = $("#app");
   app.classList.toggle("full", !["pulse", "token"].includes(r.name)); app.classList.toggle("tok", r.name === "token");
-  if (r.name === "pulse"){ if (!soft || !$("#fs")) { v.innerHTML = pulseView(); } renderPulseLanes(); }
+  if (r.name === "pulse"){ if (!soft || !$("#fs")) { v.innerHTML = pulseView(); laneSeen = { fs: false, mig: false }; } renderPulseLanes(); }
   else if (r.name === "token"){
     if (!soft || !$("#chartbox")){ v.innerHTML = tokenView(r.mint); openToken(r.mint); }
     else { refreshTokenMarkers(); }
