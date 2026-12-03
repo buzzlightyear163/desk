@@ -4,8 +4,9 @@
   "version": "1.0.0",
   "description": "DESK site: static pages + Vercel functions in /api (no build step). The worker lives in /worker.",
   "dependencies": {
-    "@solana/web3.js": "1.98.4",
     "@vercel/blob": "^2.9.0"
   },
-  "engines": { "node": "22.x" }
+  "engines": {
+    "node": "22.x"
+  }
 }

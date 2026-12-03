@@ -34,6 +34,7 @@ const PUMP = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P";
 const CURVE_TOKENS = 793100000;      // pump.fun: real tokens a curve sells before it completes
 
 const env = k => String(process.env[k] || "").trim();
+const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 const CA = () => env("TOKEN_CA");
 const DESK_WALLET = () => env("DESK_WALLET");
 const RPC = () => {
@@ -131,11 +132,38 @@ const QC = new Map();            // mint -> quote, cached 4s
 const LAST_ERR = {};
 const META = new Map();          // mint -> {sym, name, img}, filled from pulse/DexScreener/browsers
 let SOL = { usd: null, at: 0 };
-let web3 = null;
+// Program-derived address without @solana/web3.js: sha256(seeds, bump, program, "ProgramDerivedAddress"),
+// taking the first bump (255 down) whose hash is not a point on the ed25519 curve.
+const P25519 = (1n << 255n) - 19n;
+const modp = x => ((x % P25519) + P25519) % P25519;
+function powmod(b, e){ let r = 1n; b = modp(b); while (e > 0n){ if (e & 1n) r = r * b % P25519; b = b * b % P25519; e >>= 1n; } return r; }
+const D25519 = modp(-121665n * powmod(121666n, P25519 - 2n));
+function onCurve(bytes){
+  let y = 0n; for (let i = 31; i >= 0; i--) y = (y << 8n) | BigInt(i === 31 ? bytes[i] & 0x7f : bytes[i]);
+  y = modp(y);
+  const y2 = y * y % P25519, u = modp(y2 - 1n), v = modp(D25519 * y2 + 1n);
+  const x2 = u * powmod(v, P25519 - 2n) % P25519;
+  return x2 === 0n || powmod(x2, (P25519 - 1n) / 2n) === 1n;
+}
+function b58enc(buf){
+  let n = BigInt("0x" + (Buffer.from(buf).toString("hex") || "0")), out = "";
+  while (n > 0n){ out = B58[Number(n % 58n)] + out; n /= 58n; }
+  for (const x of buf){ if (x === 0) out = "1" + out; else break; }
+  return out;
+}
+function findPda(seeds, programId){
+  const prog = b58(programId);
+  for (let bump = 255; bump >= 0; bump--){
+    const h = crypto.createHash("sha256");
+    seeds.forEach(sd => h.update(sd)); h.update(Buffer.from([bump])); h.update(prog); h.update(Buffer.from("ProgramDerivedAddress"));
+    const out = h.digest();
+    if (!onCurve(out)) return b58enc(out);
+  }
+  throw new Error("no PDA");
+}
 function curvePda(mint){
-  web3 = web3 || require("@solana/web3.js");
-  const { PublicKey } = web3;
-  return PublicKey.findProgramAddressSync([Buffer.from("bonding-curve"), new PublicKey(mint).toBuffer()], new PublicKey(PUMP))[0].toBase58();
+  const m = b58(mint); if (m.length !== 32) throw new Error("bad mint");
+  return findPda([Buffer.from("bonding-curve"), m], PUMP);
 }
 function readCurve(b64){
   const b = Buffer.from(b64, "base64");
@@ -371,7 +399,6 @@ function publicRules(){ return Object.assign({}, RULES, { targetSol: TARGET, flo
 function nextSettle(t = now()){ const d = new Date(t); const add = (8 - d.getUTCDay()) % 7 || 7; return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + add, 0, 5); }
 
 /* ===== sign-in: the wallet signs a message, never a transaction ===== */
-const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 function b58(s){
   let n = 0n; for (const c of s){ const i = B58.indexOf(c); if (i < 0) throw new HttpError(400, "Bad address"); n = n * 58n + BigInt(i); }
   let hex = n.toString(16); if (hex.length % 2) hex = "0" + hex;
