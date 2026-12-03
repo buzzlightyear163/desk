@@ -49,7 +49,7 @@ button:disabled{cursor:not-allowed;opacity:.5}
 /* top bar */
 .top{height:52px;display:flex;align-items:center;gap:22px;padding:0 18px;border-bottom:1px solid var(--ln);background:var(--bg);position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:10px;flex:none}
-.mark{width:26px;height:26px;border-radius:6px;background:var(--am);color:var(--onam);display:grid;place-items:center}
+.mark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#AA9CFF,#7C6FC9);color:#fff;display:grid;place-items:center}
 .word{font:700 17px/1 Cond;letter-spacing:.22em;padding-left:2px}
 .firmtag{font:500 10px/1 Mono;color:var(--mu);letter-spacing:.08em;border-left:1px solid var(--ln2);padding-left:12px;margin-left:2px;text-transform:uppercase;white-space:nowrap}
 .nav{display:flex;gap:2px}
@@ -333,7 +333,7 @@ table.t tr.click:hover td{background:var(--s2)}
 
 <header class="top">
   <a class="brand" href="#/">
-    <div class="mark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="5" width="14" height="2.6" rx=".6" fill="currentColor"/><rect x="2.6" y="7.6" width="2.2" height="6" rx=".5" fill="currentColor"/><rect x="11.2" y="7.6" width="2.2" height="6" rx=".5" fill="currentColor"/><path d="M4 3.6 7 1.8l2.2 1.2L12.4 1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mark"><svg width="15" height="15" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M10 86H30L51 14H31Z" fill="none"/><path d="M49 86H69L90 14H70Z" fill="currentColor"/></g></svg></div>
     <div class="word">DESK</div>
     <div class="firmtag">Memecoin prop firm</div>
   </a>
@@ -1142,8 +1142,12 @@ async function shareCard(kind){
   const me = S.me || {}, b = kind === "funded" ? me.funded : me.current; if (!b) return;
   g.fillStyle = "#09090A"; g.fillRect(0, 0, 1200, 630);
   const grd = g.createRadialGradient(0, 0, 0, 0, 0, 900); grd.addColorStop(0, "rgba(156,140,255,.16)"); grd.addColorStop(1, "rgba(156,140,255,0)"); g.fillStyle = grd; g.fillRect(0, 0, 1200, 630);
-  g.fillStyle = "#9C8CFF"; roundRect(g, 64, 60, 44, 44, 9); g.fill();
-  g.fillStyle = "#0B0719"; g.fillRect(70, 75, 32, 6); g.fillRect(74, 81, 5, 15); g.fillRect(93, 81, 5, 15);
+  const lg = g.createRadialGradient(81, 74, 0, 86, 82, 26); lg.addColorStop(0, "#AA9CFF"); lg.addColorStop(1, "#7C6FC9");
+  g.fillStyle = lg; g.beginPath(); g.arc(86, 82, 22, 0, Math.PI * 2); g.fill();
+  g.save(); g.translate(86, 82); g.scale(.26, .26); g.translate(-50, -50);
+  g.lineJoin = "round"; g.lineWidth = 7; g.strokeStyle = g.fillStyle = "#fff";
+  const mkA = new Path2D("M10 86H30L51 14H31Z"), mkB = new Path2D("M49 86H69L90 14H70Z");
+  g.stroke(mkA); g.fill(mkB); g.stroke(mkB); g.restore();
   g.fillStyle = "#EEECE6"; g.font = "700 30px Cond"; g.letterSpacing = "6px"; g.fillText("DESK", 124, 94); g.letterSpacing = "0px";
   g.fillStyle = "#77756F"; g.font = "500 16px Mono"; g.fillText(kind === "funded" ? "FUNDED TRADER · REAL SOL" : "EVAL IN PROGRESS · PAPER", 64, 168);
   g.fillStyle = "#EEECE6"; g.font = "400 84px Serif";

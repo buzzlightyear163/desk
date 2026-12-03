@@ -6,7 +6,7 @@ D = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(D, "out"); os
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1800, "height": 1200}, device_scale_factor=1)
     pg.goto("file://" + os.path.join(D, "graphics.html")); pg.wait_for_timeout(800)
-    for k in ["pfp", "banner", "launch", "og"]:
+    for k in ["banner", "launch", "og"]:  # pfp comes from grafikkit (pfp.json)
         pg.locator("#" + k).screenshot(path=os.path.join(OUT, k + ".png"))
     pg2 = b.new_page(viewport={"width": 600, "height": 600}, device_scale_factor=1)
     pg2.goto("file://" + os.path.join(D, "graphics.html")); pg2.wait_for_timeout(500)

@@ -1,0 +1,27 @@
+{
+ "name": "DESK",
+ "ticker": "DESK",
+ "handle": "TradeTheDesk",
+ "domain": "desk.fun",
+ "bio": "A memecoin prop firm. Pass a 10 SOL paper eval on live pump.fun prices, then the desk wallet copies your trades with real SOL and pays you 80% weekly.",
+ "palette": {
+  "bg": "#09090A",
+  "bg2": "#16131F",
+  "ink": "#F2F0F7",
+  "ink2": "#948FA6",
+  "accent": "#9C8CFF",
+  "accent2": "#5B45D6"
+ },
+ "font": "geist",
+ "seed": 0,
+ "mark": "<g stroke='currentColor' stroke-width='6' stroke-linejoin='round'><path d='M13 86H29L50 14H34Z' fill='none'/><path d='M50 86H66L87 14H71Z' fill='currentColor'/></g>",
+ "pfp": {
+  "style": "color",
+  "scale": 0.56
+ },
+ "skip": [
+  "banner",
+  "launch",
+  "og"
+ ]
+}
