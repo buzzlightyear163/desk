@@ -19,6 +19,10 @@ function norm(pool){
   L.remember(c.m, c);
   return c;
 }
+// Kept off the board: hateful names (this is a public brand page) and pools whose market cap is out of all
+// proportion to their liquidity, which is how odd-supply tokens look on a 1B-supply launchpad.
+const BAD = /(nigg|hitler|nazi|\bheil\b|\bkkk\b|\bjews?\b|faggot|\bfag\b|retard|\brape|1488)/i;
+const listable = c => !BAD.test(c.sym + " " + c.name) && !(c.liq && c.mcap && c.mcap / c.liq > 150);
 async function refresh(){
   // The filters keep dust out at the source: shells parked at 99% with two holders would otherwise fill the list.
   const body = { aboutToGraduate: { timeframe: "24h", launchpads: ["pump.fun"], minBondingCurve: L.RULES.minCurve, maxBondingCurve: 99.5, minHolderCount: 25, minMcap: 5000 },
@@ -29,10 +33,10 @@ async function refresh(){
   ]);
   // Same floor on our side, in case a filter is ever ignored.
   const fs = ((j.aboutToGraduate || {}).pools || []).map(norm)
-    .filter(c => c.m && c.p >= L.RULES.minCurve && c.p < 100 && (c.holders || 0) >= 25 && (c.mcap || 0) >= 5000)
+    .filter(c => c.m && c.p >= L.RULES.minCurve && c.p < 100 && (c.holders || 0) >= 25 && (c.mcap || 0) >= 5000 && listable(c))
     .sort((a, b) => b.p - a.p).slice(0, 40);
   const mig = ((j.graduated || {}).pools || []).map(norm)
-    .filter(c => c.m && (c.liq || 0) >= 3000 && (c.holders || 0) >= 30 && (c.mcap || 0) >= 5000)
+    .filter(c => c.m && (c.liq || 0) >= 3000 && (c.holders || 0) >= 30 && (c.mcap || 0) >= 5000 && listable(c))
     .sort((a, b) => (b.grad || 0) - (a.grad || 0)).slice(0, 40);
   CACHE = { t: L.now(), source: "jupiter", solUsd: usd, fs, mig }; AT = L.now();
   return CACHE;

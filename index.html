@@ -506,6 +506,8 @@ function renderWallet(){
 }
 
 /* ---------------- data loops ---------------- */
+const BAD_NAME = /(nigg|hitler|nazi|\bheil\b|\bkkk\b|\bjews?\b|faggot|\bfag\b|retard|\brape|1488)/i;
+const listable = c => !BAD_NAME.test((c.sym || "") + " " + (c.name || "")) && !(c.liq && c.mcap && c.mcap / c.liq > 150);
 async function loadPulse(){
   try {
     S.pulse = await api("/api/pulse"); S.feed = "live";
@@ -514,7 +516,7 @@ async function loadPulse(){
       const body = { aboutToGraduate: { timeframe: "24h", launchpads: ["pump.fun"], minBondingCurve: R.minCurve, maxBondingCurve: 99.5, minHolderCount: 25, minMcap: 5000 }, graduated: { timeframe: "24h", launchpads: ["pump.fun"], minHolderCount: 30, minLiquidity: 3000 } };
       const j = await fetch("https://datapi.jup.ag/v1/pools/gems", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then(r => r.json());
       const n = p => { const b = p.baseAsset || {}, s1 = b.stats1h || {}, s5 = b.stats5m || {}; return { m: b.id, sym: (b.symbol || "?").replace(/^\$+/, ""), name: b.name || "", img: b.icon || null, p: +(p.bondingCurve ?? b.bondingCurve) || 0, mcap: +(b.mcap ?? b.fdv) || null, liq: +p.liquidity || null, holders: b.holderCount ?? null, v5: (+s5.buyVolume || 0) + (+s5.sellVolume || 0), ch1: s1.priceChange ?? null, created: Date.parse(b.createdAt) || null, grad: Date.parse(b.graduatedAt) || null }; };
-      S.pulse = { t: Date.now(), source: "jupiter-direct", solUsd: S.solUsd, fs: (j.aboutToGraduate.pools || []).map(n).filter(c => c.p >= R.minCurve && c.p < 100 && (c.holders || 0) >= 25 && (c.mcap || 0) >= 5000).sort((a, b) => b.p - a.p), mig: (j.graduated.pools || []).map(n).filter(c => (c.liq || 0) >= 3000 && (c.holders || 0) >= 30 && (c.mcap || 0) >= 5000).sort((a, b) => (b.grad || 0) - (a.grad || 0)) };
+      S.pulse = { t: Date.now(), source: "jupiter-direct", solUsd: S.solUsd, fs: (j.aboutToGraduate.pools || []).map(n).filter(c => c.p >= R.minCurve && c.p < 100 && (c.holders || 0) >= 25 && (c.mcap || 0) >= 5000 && listable(c)).sort((a, b) => b.p - a.p), mig: (j.graduated.pools || []).map(n).filter(c => (c.liq || 0) >= 3000 && (c.holders || 0) >= 30 && (c.mcap || 0) >= 5000 && listable(c)).sort((a, b) => (b.grad || 0) - (a.grad || 0)) };
       S.feed = "live";
     } catch (e2){ S.feed = S.pulse ? "stale" : "off"; }
   }
@@ -575,6 +577,7 @@ function onWs(d){
   const isTrade = d.txType === "buy" || d.txType === "sell";
   if (!isTrade && d.mint && (d.txType === "migrate" || d.txType === "migration" || /migrat/i.test(JSON.stringify(d).slice(0, 200)))){
     const meta = S.meta[d.mint] || {};
+    if (!listable(meta)) return;
     pushTape({ t: Date.now(), k: "MIGRATED", sym: meta.sym || d.mint.slice(0, 5), m: d.mint, x: "→ PumpSwap" });
     return;
   }
