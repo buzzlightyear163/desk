@@ -21,6 +21,7 @@ module.exports = L.handle(async (req, res, body) => {
   const { px, raw } = await L.quotes([mint, ...held]);
   if (side === "buy" && !px[mint]){
     const r = raw[mint] || {};
+    if (r.rpcError) throw new L.HttpError(503, "Quotes are reconnecting. Try again in a moment.");
     if (r.notPump) throw new L.HttpError(400, "Only pump.fun coins can be traded on the desk.");
     if (r.migrating) throw new L.HttpError(400, "This coin is migrating. Its pool isn't live yet.");
   }

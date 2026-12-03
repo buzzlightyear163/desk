@@ -790,7 +790,7 @@ async function trainTrade(side, mint, amount, meta){
   const t = S.train || (S.train = trainFresh());
   try {
     const q = await quote(mint, true);
-    if (q.missing) throw new Error(q.notPump ? "Only pump.fun coins can be traded on the desk." : "No live quote for this coin right now.");
+    if (q.missing) throw new Error(q.rpcError ? "Quotes are reconnecting. Try again in a moment." : q.notPump ? "Only pump.fun coins can be traded on the desk." : "No live quote for this coin right now.");
     const day = new Date().toISOString().slice(0, 10);
     if (side === "buy"){
       const sol = +amount;
@@ -850,7 +850,7 @@ async function tokenQuote(){
   if (!TK) return;
   try {
     const q = await quote(TK.m, true);
-    if (q.missing){ $("#laneTag").className = "tag low"; $("#laneTag").textContent = q.notPump ? "NOT PUMP.FUN" : "MIGRATING"; return; }
+    if (q.missing){ $("#laneTag").className = "tag low"; $("#laneTag").textContent = q.rpcError ? "QUOTE RECONNECTING" : q.notPump ? "NOT PUMP.FUN" : "MIGRATING"; return; }
     const tag = $("#laneTag"); tag.className = "tag " + q.lane; tag.textContent = q.lane === "fs" ? "FINAL STRETCH" : q.lane === "mig" ? "MIGRATED" : `CURVE ${q.prog.toFixed(0)}% · NOT IN EVAL`;
     $("#tMc").textContent = F.usd(q.mcapUsd); $("#tProg").textContent = q.kind === "curve" ? q.prog.toFixed(1) + "%" : "done";
     $("#tLiq").textContent = F.sol(q.vSol) + " SOL";

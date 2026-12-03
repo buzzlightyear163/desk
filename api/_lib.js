@@ -128,6 +128,7 @@ async function mutate(fn, path = PATH){
 //   lane "fs"  = on the pump.fun curve at or above minCurve%   lane "mig" = curve complete, trading in a pool
 //   lane "low" = on the curve below minCurve% (can be sold, can't be bought in an eval)
 const QC = new Map();            // mint -> quote, cached 4s
+const LAST_ERR = {};
 const META = new Map();          // mint -> {sym, name, img}, filled from pulse/DexScreener/browsers
 let SOL = { usd: null, at: 0 };
 let web3 = null;
@@ -166,11 +167,11 @@ async function quotes(mints){
     for (let i = 0; i < stale.length; i += 100){
       const chunk = stale.slice(i, i + 100);
       try {
-        const pdas = chunk.map(m => { try { return curvePda(m); } catch (e){ return null; } });
+        const pdas = chunk.map(m => { try { return curvePda(m); } catch (e){ LAST_ERR.pda = String(e && e.message || e).slice(0, 200); return null; } });
         const ok = chunk.filter((m, k) => pdas[k]);
         const r = await rpc("getMultipleAccounts", [pdas.filter(Boolean), { encoding: "base64", commitment: "confirmed" }]);
         (r.value || []).forEach((a, k) => { if (a && a.owner === PUMP && a.data) curves[ok[k]] = readCurve(a.data[0]); });
-      } catch (e){ chunk.forEach(m => { if (QC.has(m)) curves[m] = "keep"; }); }
+      } catch (e){ LAST_ERR.rpc = String(e && e.message || e).slice(0, 200); chunk.forEach(m => { curves[m] = QC.has(m) ? "keep" : "err"; }); }
     }
     const pools = stale.filter(m => curves[m] && curves[m] !== "keep" && curves[m].complete);
     const poolQ = {};
@@ -189,6 +190,7 @@ async function quotes(mints){
     stale.forEach(m => {
       const c = curves[m];
       if (c === "keep" || poolQ[m] === "keep") return;               // RPC/DexScreener hiccup: keep the last quote
+      if (c === "err"){ QC.set(m, { mint: m, missing: true, rpcError: true, at: now() - 3000 }); return; }
       if (!c){ QC.set(m, { mint: m, missing: true, notPump: true, at: now() }); return; }
       if (!c.complete){
         const prog = Math.max(0, Math.min(100, (1 - c.rTok / CURVE_TOKENS) * 100));
@@ -426,7 +428,7 @@ function handle(fn){
   };
 }
 
-module.exports = { RULES, TARGET, FLOOR, DAY, HOUR, HttpError, now, r4, r6, isAddr, dayKey, clean, cleanImg, getJSON, rpc, env, CA, DESK_WALLET,
+module.exports = { LAST_ERR, curvePda, RULES, TARGET, FLOOR, DAY, HOUR, HttpError, now, r4, r6, isAddr, dayKey, clean, cleanImg, getJSON, rpc, env, CA, DESK_WALLET,
   pathFor, hasStore, load, mutate, quotes, remember, META, solUsd, fillBuy, fillSell, posValue, equityOf, newBook, fill, sample,
   passReady, markEval, closeEval, fund, markFunded, enqueue, exposure, ratio, bookView, evalSummary, evalDetail, fundedPublic, publicRules, nextSettle,
   verifySig, makeToken, readToken, safeEq, deskBalance, handle };
