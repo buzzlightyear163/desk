@@ -20,7 +20,6 @@ module.exports = L.handle(async (req, res) => {
     out[k] = q ? { m: k, kind: q.kind, lane: q.lane, prog: q.prog, vSol: q.vSol, vTok: q.vTok, spot: q.spot, mcapUsd: Math.round(q.spot * 1e9 * solUsd), sym: q.sym || null, name: q.name || null, img: q.img || null, dex: q.dex || null, pair: q.pair || null }
                : { m: k, missing: true, notPump: !!r.notPump, migrating: !!r.migrating, rpcError: !!r.rpcError };
   });
-  if (req.query.debug === "1"){ let pda = null; try { pda = L.curvePda(list[0]); } catch (e){ pda = "err: " + e.message; } return { err: L.LAST_ERR, pda, rpcHost: (L.env("RPC_URL") || L.env("HELIUS_API_KEY")) ? "custom" : "publicnode", q: out }; }
   res.setHeader("cache-control", "public, s-maxage=3, stale-while-revalidate=6");
   return { t: L.now(), solUsd, fee: L.RULES.fee, minCurve: L.RULES.minCurve, q: out };
 });
