@@ -1,0 +1,251 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"ISerif";src:url(../../fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"ISerif";src:url(../../fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic}
+@font-face{font-family:"Plex";src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Plex";src:url(../../fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Plex";src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Cond";src:url(../../fonts/ibm-plex-sans-condensed-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Mono";src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Mono";src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Mono";src:url(../../fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600}
+:root{--bg:#09090A;--s1:#101012;--s2:#151518;--s3:#1B1B1F;--ln:#212126;--ln2:#2C2C32;--tx:#EEECE6;--mu:#8E8C86;--mu2:#5E5D59;
+  --am:#9C8CFF;--am2:#C4B9FF;--up:#2ED47A;--dn:#FF4F5E}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--tx);font-family:Plex,sans-serif}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.bgGrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:64px 64px}
+.glow{position:absolute;inset:-160px;background:radial-gradient(900px 700px at 12% 8%,rgba(156,140,255,.16),transparent 70%)}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+.sc{position:absolute;inset:0;opacity:0}
+.mono{font-family:Mono,monospace}
+.lab{font:500 22px Mono;letter-spacing:.18em;color:var(--am);text-transform:uppercase}
+.serif{font-family:"ISerif",serif;font-weight:400;letter-spacing:-.01em;line-height:1.02}
+.it{font-style:italic;color:var(--am)}
+.w{display:inline-block;opacity:0;will-change:transform}
+/* eval panel */
+.panel{position:absolute;border:1px solid var(--ln2);border-radius:22px;background:linear-gradient(180deg,#121215,#0D0D0F);box-shadow:0 50px 140px rgba(0,0,0,.55)}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:26px 32px;border-bottom:1px solid var(--ln)}
+.ph b{font:600 22px Plex;letter-spacing:.12em}
+.badge{font:500 17px Mono;letter-spacing:.12em;padding:7px 12px;border-radius:8px;background:var(--s3);color:var(--mu)}
+.badge.pass{background:rgba(46,212,122,.14);color:var(--up);box-shadow:0 0 0 1px rgba(46,212,122,.35)}
+.pb{padding:28px 32px 30px}
+.k{font:500 17px Mono;letter-spacing:.14em;color:var(--mu)}
+.eq{font:500 112px Mono;letter-spacing:-.03em;margin-top:6px}
+.eq small{font:400 30px Mono;color:var(--mu);margin-left:12px;letter-spacing:0}
+.pnl{font:400 22px Mono;color:var(--mu);margin-top:4px}
+.track{position:relative;height:22px;margin:34px 0 14px;border-radius:6px;overflow:visible;background:#0F1A14}
+.track .red{position:absolute;left:0;top:0;bottom:0;width:50%;border-radius:6px 0 0 6px;background:repeating-linear-gradient(-55deg,rgba(255,79,94,.35) 0 8px,rgba(255,79,94,.08) 8px 16px)}
+.track .grn{position:absolute;left:50%;right:0;top:0;bottom:0;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#14261C,#1F4A31)}
+.track .e1{position:absolute;left:-2px;top:-8px;width:4px;height:38px;background:var(--dn);border-radius:2px}
+.track .e2{position:absolute;right:-2px;top:-8px;width:4px;height:38px;background:var(--up);border-radius:2px}
+.knob{position:absolute;top:-12px;width:26px;height:46px;margin-left:-13px;border-radius:8px;background:#F2F0EA;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.ticks{display:flex;justify-content:space-between;font:500 17px Mono;letter-spacing:.1em;color:var(--mu)}
+.ticks div:nth-child(2){text-align:center}.ticks div:nth-child(3){text-align:right}
+.ticks span{display:block;font:500 21px Mono;letter-spacing:0;margin-top:6px;color:var(--tx)}
+.rows{margin-top:24px}
+.row{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--ln);font:400 25px Plex}
+.box{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--ln2);display:grid;place-items:center}
+.box.on{background:rgba(156,140,255,.18);border-color:var(--am)}
+.box.on:after{content:"";width:10px;height:6px;border-left:2.5px solid var(--am2);border-bottom:2.5px solid var(--am2);transform:rotate(-45deg) translate(1px,-1px)}
+.row .v{margin-left:auto;font:500 23px Mono;color:var(--mu)}
+.row .v.ok{color:var(--up)}
+/* terminal window */
+.win{position:absolute;border-radius:18px;overflow:hidden;border:1px solid var(--ln2);box-shadow:0 60px 160px rgba(0,0,0,.65),0 0 0 1px rgba(156,140,255,.08)}
+.win img{display:block;transform-origin:44% 42%}
+/* bars */
+.bar{position:absolute}
+.cap{position:absolute;text-align:center;width:420px}
+.cap .k{color:var(--mu)}
+.cap .t{font:500 30px Plex;margin-top:10px}
+.split{position:absolute;height:64px;border-radius:14px;overflow:hidden;display:flex;background:var(--s3)}
+.split .a{background:linear-gradient(90deg,#8574FF,#B3A8FF);display:flex;align-items:center;padding-left:24px;font:600 22px Mono;letter-spacing:.12em;color:#0B0719;white-space:nowrap;overflow:hidden}
+.split .b{flex:1;display:flex;align-items:center;justify-content:flex-end;padding-right:22px;font:500 20px Mono;letter-spacing:.1em;color:var(--mu)}
+.disc{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 32%,#AA9CFF,#7C6FC9);display:grid;place-items:center;box-shadow:0 30px 90px rgba(156,140,255,.35)}
+</style></head>
+<body><div id="stage">
+  <div class="bgGrid"></div><div class="glow" id="glow"></div>
+
+  <!-- 1 · hook -->
+  <div class="sc" id="s1">
+    <div class="serif" id="hook" style="position:absolute;left:150px;top:330px;width:1700px;font-size:120px;line-height:1.08"></div>
+  </div>
+
+  <!-- 2 · prove it -->
+  <div class="sc" id="s2">
+    <div class="serif it" id="prove" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:330px;line-height:1">Prove it.</div>
+  </div>
+
+  <!-- 3 · the eval -->
+  <div class="sc" id="s3">
+    <div style="position:absolute;left:150px;top:250px;width:880px">
+      <div class="lab" id="l3">01 · The eval</div>
+      <div class="serif" id="t3a" style="font-size:100px;margin-top:34px">10 paper SOL.</div>
+      <div class="serif it" id="t3b" style="font-size:100px">Live pump.fun prices.</div>
+      <div id="t3c" style="font:400 32px/1.45 Plex;color:var(--mu);margin-top:40px;max-width:640px">Hit 13 SOL with 10 closed trades over 2 days. Touch 7 and it's over.</div>
+    </div>
+    <div class="panel" id="evalp" style="left:1060px;top:150px;width:700px">
+      <div class="ph"><b>YOUR EVAL</b><span class="badge" id="badge">EXAMPLE</span></div>
+      <div class="pb">
+        <div class="k">PAPER EQUITY</div>
+        <div class="eq"><span id="eq">10.00</span><small>SOL</small></div>
+        <div class="pnl" id="pnl">P&amp;L +0.00 · +0.0%</div>
+        <div class="track"><div class="red"></div><div class="grn"></div><div class="e1"></div><div class="e2"></div><div class="knob" id="knob" style="left:50%"></div></div>
+        <div class="ticks"><div>BLOWN<span style="color:var(--dn)">7.00</span></div><div>START<span>10.00</span></div><div>TARGET<span style="color:var(--up)">13.00</span></div></div>
+        <div class="rows">
+          <div class="row"><div class="box" id="b1"></div>Closed trades<span class="v" id="v1">0 / 10</span></div>
+          <div class="row"><div class="box" id="b2"></div>Trading days<span class="v" id="v2">0 / 2</span></div>
+          <div class="row"><div class="box on"></div>Max 25% of equity in one coin<span class="v">on</span></div>
+          <div class="row"><div class="box on"></div>1% fee per fill, priced with impact<span class="v">on</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 · the terminal -->
+  <div class="sc" id="s4">
+    <div style="position:absolute;left:110px;top:300px;width:440px">
+      <div class="lab">02 · The terminal</div>
+      <div class="serif" style="font-size:84px;margin-top:30px">Real coins.<br><span class="it">Real curve.</span></div>
+      <div style="font:400 28px/1.5 Plex;color:var(--mu);margin-top:34px">Every fill walks the bonding curve. Impact and the 1% fee included.</div>
+    </div>
+    <div class="win" id="win" style="left:600px;top:150px;width:1220px;height:762px"><img id="shot" src="src/token.png" style="width:1220px;height:762px"></div>
+  </div>
+
+  <!-- 5 · funded -->
+  <div class="sc" id="s5">
+    <div style="position:absolute;left:0;right:0;top:120px;text-align:center">
+      <div class="lab">03 · Funded</div>
+      <div class="serif" style="font-size:96px;margin-top:26px">Pass, and the desk <span class="it">copies you.</span></div>
+    </div>
+    <svg class="bar" id="paperBar" viewBox="0 0 100 100" style="left:560px;top:370px;width:380px;height:380px;overflow:visible"><path d="M13 86H29L50 14H34Z" fill="none" stroke="#EEECE6" stroke-width="3" stroke-linejoin="round"/></svg>
+    <svg class="bar" id="copyBar" viewBox="0 0 100 100" style="left:560px;top:370px;width:380px;height:380px;overflow:visible"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8574FF"/><stop offset="1" stop-color="#D2CAFF"/></linearGradient></defs><path id="copyPath" d="M13 86H29L50 14H34Z" fill="url(#fg)" fill-opacity="0" stroke="#C4B9FF" stroke-width="3" stroke-linejoin="round"/></svg>
+    <div class="cap" id="cap1" style="left:520px;top:780px"><div class="k">YOUR TRADE</div><div class="t">on paper</div></div>
+    <div class="cap" id="cap2" style="left:1000px;top:780px"><div class="k" style="color:var(--am)">DESK WALLET</div><div class="t">with real SOL</div></div>
+    <div id="t5" style="position:absolute;left:0;right:0;top:930px;text-align:center;font:400 28px Plex;color:var(--mu)">Every trade, sized to your allocation. Every copy public on Solscan.</div>
+  </div>
+
+  <!-- 6 · payout -->
+  <div class="sc" id="s6">
+    <div class="lab" style="position:absolute;left:150px;top:190px">04 · Payout</div>
+    <div class="serif it" id="pct" style="position:absolute;left:140px;top:240px;font-size:420px;line-height:1">0%</div>
+    <div style="position:absolute;left:1000px;top:360px;width:800px">
+      <div class="serif" style="font-size:86px">of the profit<br>is yours.</div>
+      <div style="font:400 32px/1.45 Plex;color:var(--mu);margin-top:30px">Paid every week, from a public desk wallet.</div>
+    </div>
+    <div class="split" id="split" style="left:150px;top:820px;width:1620px"><div class="a" id="splitA" style="width:0%">YOU · 80%</div><div class="b">DESK · 20%</div></div>
+  </div>
+
+  <!-- 7 · end card -->
+  <div class="sc" id="s7">
+    <div class="disc" id="disc" style="left:810px;top:250px;width:300px;height:300px">
+      <svg viewBox="0 0 100 100" width="168" height="168"><g stroke="#fff" stroke-width="6" stroke-linejoin="round"><path d="M13 86H29L50 14H34Z" fill="none"/><path d="M50 86H66L87 14H71Z" fill="#fff"/></g></svg>
+    </div>
+    <div id="word" style="position:absolute;left:0;right:0;top:600px;text-align:center;font:700 88px Cond;letter-spacing:.34em;padding-left:.34em">DESK</div>
+    <div class="serif" id="tag" style="position:absolute;left:0;right:0;top:730px;text-align:center;font-size:76px">Prove it on paper. <span class="it">Trade the desk.</span></div>
+    <div class="mono" id="foot" style="position:absolute;left:0;right:0;top:870px;text-align:center;font-size:24px;letter-spacing:.2em;color:var(--mu)">$DESK · PUMP.FUN</div>
+  </div>
+
+  <div class="grain"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => 1 - Math.pow(1 - x, 3);
+const inout = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+// scene visibility with short fades
+function vis(id, t, a, b, fi = .3, fo = .3){
+  const o = Math.min(fi > 0 ? seg(t, a, a + fi) : 1, 1 - seg(t, b - fo, b));
+  $(id).style.opacity = t < a || t >= b ? 0 : o;
+  return t >= a && t < b;
+}
+const S = { s1: [0, 3.5], s2: [3.5, 5.3], s3: [5.3, 10.8], s4: [10.8, 15.0], s5: [15.0, 19.2], s6: [19.2, 22.6], s7: [22.6, 26.0] };
+const DURATION = 26.0;
+
+// hook words
+const HOOK = ["Everyone", "in", "the", "trenches", "would", "be", "|", "up", "100", "SOL", "with", "a", "bigger", "bag."];
+$("hook").innerHTML = HOOK.map(w => w === "|" ? "<br>" : `<span class="w">${w}</span>`).join(" ");
+const hookW = [...document.querySelectorAll("#hook .w")];
+
+// equity path for the example eval
+const EQ = [[5.9, 10.00], [6.4, 9.38], [6.9, 10.62], [7.35, 10.21], [7.9, 11.46], [8.35, 10.98], [8.95, 12.41], [9.45, 13.08]];
+function equity(t){
+  if (t <= EQ[0][0]) return EQ[0][1];
+  for (let i = 1; i < EQ.length; i++) if (t <= EQ[i][0]){
+    const [a, va] = EQ[i - 1], [b, vb] = EQ[i]; return va + (vb - va) * inout(seg(t, a, b));
+  }
+  return EQ[EQ.length - 1][1];
+}
+
+function render(t){
+  // background glow drifts a little
+  $("glow").style.transform = `translate(${Math.sin(t * .25) * 30}px,${Math.cos(t * .2) * 20}px)`;
+
+  if (vis("s1", t, ...S.s1, 0, .35)){
+    // the first frame is the thumbnail on X, so the hook is fully there from frame 0 and only pushes in
+    hookW.forEach(w => { w.style.opacity = 1; if (w.textContent === "100" || w.textContent === "SOL") w.style.color = "#C4B9FF"; });
+    $("hook").style.transform = `scale(${1 + .035 * seg(t, 0, S.s1[1])})`; $("hook").style.transformOrigin = "0% 50%";
+  }
+  if (vis("s2", t, ...S.s2, .2, .3)){
+    const k = ease(seg(t, S.s2[0], S.s2[0] + .7));
+    $("prove").style.transform = `scale(${.94 + .06 * k})`;
+  }
+  if (vis("s3", t, ...S.s3, .3, .35)){
+    const a = S.s3[0];
+    [["l3", 0], ["t3a", .1], ["t3b", .35], ["t3c", .6]].forEach(([id, d]) => {
+      const k = ease(seg(t, a + d, a + d + .6)); $(id).style.opacity = k; $(id).style.transform = `translateY(${(1 - k) * 24}px)`;
+    });
+    const kp = ease(seg(t, a + .15, a + .9));
+    $("evalp").style.opacity = kp; $("evalp").style.transform = `translateY(${(1 - kp) * 40}px)`;
+    const e = equity(t), p = e - 10;
+    $("eq").textContent = e.toFixed(2);
+    $("eq").style.color = t > 9.45 ? "#2ED47A" : "#EEECE6";
+    $("pnl").innerHTML = `P&amp;L <span style="color:${p >= 0 ? "#2ED47A" : "#FF4F5E"}">${p >= 0 ? "+" : ""}${p.toFixed(2)} · ${p >= 0 ? "+" : ""}${(p * 10).toFixed(1)}%</span>`;
+    $("knob").style.left = `${clamp((e - 7) / 6) * 100}%`;
+    const n = Math.floor(clamp(seg(t, 6.1, 9.35)) * 10 + 1e-9);
+    $("v1").textContent = `${n} / 10`; $("v1").className = "v" + (n >= 10 ? " ok" : ""); $("b1").className = "box" + (n >= 10 ? " on" : "");
+    const d = t >= 8.95 ? 2 : t >= 7.4 ? 1 : 0;
+    $("v2").textContent = `${d} / 2`; $("v2").className = "v" + (d >= 2 ? " ok" : ""); $("b2").className = "box" + (d >= 2 ? " on" : "");
+    const passed = t >= 9.5;
+    $("badge").textContent = passed ? "PASSED" : "EXAMPLE"; $("badge").className = "badge" + (passed ? " pass" : "");
+    $("evalp").style.boxShadow = passed ? `0 50px 140px rgba(0,0,0,.55), 0 0 ${60 * ease(seg(t, 9.5, 10))}px rgba(46,212,122,.25)` : "";
+  }
+  if (vis("s4", t, ...S.s4, .35, .35)){
+    const a = S.s4[0], k = ease(seg(t, a, a + .8));
+    $("win").style.opacity = k; $("win").style.transform = `translateY(${(1 - k) * 60}px)`;
+    const z = 1 + .16 * inout(seg(t, a + .6, S.s4[1]));
+    $("shot").style.transform = `scale(${z})`;
+  }
+  if (vis("s5", t, ...S.s5, .3, .35)){
+    const a = S.s5[0];
+    const kIn = ease(seg(t, a + .1, a + .6));
+    $("paperBar").style.opacity = kIn; $("cap1").style.opacity = kIn;
+    // the copy slides from the paper bar to its own place, then fills
+    const slide = inout(seg(t, a + .9, a + 1.9)), fill = ease(seg(t, a + 1.9, a + 2.5));
+    $("copyBar").style.opacity = seg(t, a + .8, a + 1.0);
+    $("copyBar").style.transform = `translateX(${slide * 440}px)`;
+    $("copyPath").setAttribute("fill-opacity", fill);
+    $("cap2").style.opacity = ease(seg(t, a + 2.0, a + 2.5));
+    $("t5").style.opacity = ease(seg(t, a + 2.4, a + 2.9));
+  }
+  if (vis("s6", t, ...S.s6, .3, .35)){
+    const a = S.s6[0], k = ease(seg(t, a + .1, a + 1.2));
+    $("pct").textContent = Math.round(80 * k) + "%";
+    $("splitA").style.width = (80 * ease(seg(t, a + .4, a + 1.5))) + "%";
+  }
+  if (vis("s7", t, S.s7[0], S.s7[1] + 1, .4, .01)){
+    const a = S.s7[0];
+    const kd = ease(seg(t, a + .1, a + .8));
+    $("disc").style.opacity = kd; $("disc").style.transform = `scale(${.86 + .14 * kd})`;
+    [["word", .45], ["tag", .75], ["foot", 1.05]].forEach(([id, d]) => {
+      const k = ease(seg(t, a + d, a + d + .6)); $(id).style.opacity = k; $(id).style.transform = `translateY(${(1 - k) * 20}px)`;
+    });
+  }
+}
+window.DURATION = DURATION;
+window.render = render;
+render(0);
+</script>
+</body></html>

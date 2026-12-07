@@ -30,43 +30,34 @@ The memecoin prop firm with a real terminal.
 - Webbplats: din domän (fylls i när launch-inlägget postas)
 - Plats: `The desk, Solana`
 
-## Launch-inlägg (~1 090 tecken · vecket efter länken)
-Bifoga `grafik/out/launch.png`. Fäst inlägget direkt.
+## Launch-inlägg (641 tecken · vecket efter länken)
+Bifoga `grafik/out/launch.mp4` (26 s, 1920×1080, utan ljud). Fäst inlägget direkt.
 ```text
-Memecoin "funded" programs pay a one-time prize after a paper test. Nobody ever trades your calls.
+Everyone in the trenches would be up 100 SOL with a bigger bag.
 
-DESK does. Pass a 10 SOL paper eval and the desk wallet copies every trade you make with real SOL. You keep 80%, paid weekly.
+Prove it.
 
-Live now: [länk]
+DESK gives you 10 paper SOL on live pump.fun prices. Pass and the desk wallet copies your trades with real SOL. You keep 80% of the profit, weekly.
 
-The terminal
-→ Pulse: the Final Stretch and Migrated lanes, live
-→ Coin pages with candles and every trade drawn as a bubble
-→ Wallet tracker, a training lane and a public leaderboard
+Take the eval: [länk]
 
 The eval
-→ 10 paper SOL on live pump.fun prices
 → Pass at 13 SOL with 10 closed trades over 2 days
 → Blown at 7 SOL. Max 25% of equity in one coin
-→ 1% fee per fill, priced off the real curve, impact included
+→ Every fill walks the real curve: impact and 1% fee included
 
 Funded
-→ The desk wallet copies each of your trades, sized to your allocation
-→ Every Monday, 80% of the new realized profit goes to your wallet
-→ Part of the desk's 20% buys back $DESK
-→ Creator fees fund the desk. Every copy, payout and buyback is on Solscan
+→ Each trade is copied with real SOL, sized to your allocation
+→ Creator fees fund the desk
+→ Every copy and payout is public on Solscan
 
-You never hold the key. The desk trades for you.
-
-Start free: connect a wallet, sign one message, take the eval.
-
-Prove it on paper. Trade the desk.
+Free to start. You never touch the key.
 ```
-Svar 1, direkt under (92 tecken):
+Svar 1, direkt under (84 tecken):
 ```text
 CA: [CA]
 
-This is the only one. Same CA on the site.
+The only one. Same CA on the site.
 ```
 
 ## Efter launch
