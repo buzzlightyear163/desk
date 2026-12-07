@@ -31,6 +31,7 @@ const FLOOR = RULES.start * (1 - RULES.blown / 100);
 const SAMPLE_MS = 30 * 60 * 1000;
 const WSOL = "So11111111111111111111111111111111111111112";
 const PUMP = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P";
+const CURVE_K = 30 * 1073000000;     // pump.fun: virtual SOL × virtual tokens, the same on every SOL-paired curve
 const CURVE_TOKENS = 793100000;      // pump.fun: real tokens a curve sells before it completes
 
 const env = k => String(process.env[k] || "").trim();
@@ -171,6 +172,8 @@ function readCurve(b64){
   const u = o => Number(b.readBigUInt64LE(o));
   return { vTok: u(8) / 1e6, vSol: u(16) / 1e9, rTok: u(24) / 1e6, rSol: u(32) / 1e9, complete: b[48] === 1 };
 }
+// A curve quoted in something other than SOL has a different reserve product. Pricing it as SOL would be off many times over.
+function solCurve(c){ return !!c && c.vSol > 0 && c.vTok > 0 && Math.abs(c.vSol * c.vTok / CURVE_K - 1) < 0.03; }
 function remember(mint, m){
   if (!isAddr(mint) || !m) return;
   const cur = META.get(mint) || {};
@@ -221,6 +224,7 @@ async function quotes(mints){
       if (c === "err"){ QC.set(m, { mint: m, missing: true, rpcError: true, at: now() - 3000 }); return; }
       if (!c){ QC.set(m, { mint: m, missing: true, notPump: true, at: now() }); return; }
       if (!c.complete){
+        if (!solCurve(c)){ QC.set(m, { mint: m, missing: true, notSol: true, at: now() }); return; }
         const prog = Math.max(0, Math.min(100, (1 - c.rTok / CURVE_TOKENS) * 100));
         QC.set(m, { mint: m, kind: "curve", vSol: c.vSol, vTok: c.vTok, prog: r4(prog), lane: prog >= RULES.minCurve ? "fs" : "low", at: now() });
       } else if (poolQ[m]){
@@ -455,7 +459,7 @@ function handle(fn){
   };
 }
 
-module.exports = { LAST_ERR, curvePda, RULES, TARGET, FLOOR, DAY, HOUR, HttpError, now, r4, r6, isAddr, dayKey, clean, cleanImg, getJSON, rpc, env, CA, DESK_WALLET,
+module.exports = { solCurve, LAST_ERR, curvePda, RULES, TARGET, FLOOR, DAY, HOUR, HttpError, now, r4, r6, isAddr, dayKey, clean, cleanImg, getJSON, rpc, env, CA, DESK_WALLET,
   pathFor, hasStore, load, mutate, quotes, remember, META, solUsd, fillBuy, fillSell, posValue, equityOf, newBook, fill, sample,
   passReady, markEval, closeEval, fund, markFunded, enqueue, exposure, ratio, bookView, evalSummary, evalDetail, fundedPublic, publicRules, nextSettle,
   verifySig, makeToken, readToken, safeEq, deskBalance, handle };

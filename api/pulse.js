@@ -32,9 +32,11 @@ async function refresh(){
     L.solUsd()
   ]);
   // Same floor on our side, in case a filter is ever ignored.
-  const fs = ((j.aboutToGraduate || {}).pools || []).map(norm)
+  let fs = ((j.aboutToGraduate || {}).pools || []).map(norm)
     .filter(c => c.m && c.p >= L.RULES.minCurve && c.p < 100 && (c.holders || 0) >= 25 && (c.mcap || 0) >= 5000 && listable(c))
     .sort((a, b) => b.p - a.p).slice(0, 40);
+  // Curves priced in something other than SOL can't be traded here, so they don't belong in the lane either.
+  try { const { raw } = await L.quotes(fs.map(c => c.m)); fs = fs.filter(c => !(raw[c.m] && raw[c.m].notSol)); } catch (e){}
   const mig = ((j.graduated || {}).pools || []).map(norm)
     .filter(c => c.m && (c.liq || 0) >= 3000 && (c.holders || 0) >= 30 && (c.mcap || 0) >= 5000 && listable(c))
     .sort((a, b) => (b.grad || 0) - (a.grad || 0)).slice(0, 40);
